@@ -22,6 +22,8 @@ export function Header() {
   const [searchTab, setSearchTab] = useState<"products" | "suppliers" | "companies">("products");
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [selectedLanguage, setSelectedLanguage] = useState<string>("English");
+  const [selectedCurrency, setSelectedCurrency] = useState<string>("USD");
 
   const dashboardPath = user?.role === "admin" ? "/admin" : user?.role === "supplier" ? "/supplier" : "/buyer";
 
@@ -40,75 +42,6 @@ export function Header() {
           : "bg-white border-b border-border"
       )}
     >
-      {/* Top Bar */}
-      <div className="hidden lg:block border-b border-border/50 bg-muted/30">
-        <div className="container-wide flex items-center justify-between h-9 text-xs text-muted-foreground">
-          <div className="flex items-center gap-4">
-            <span>🌍 World&apos;s Leading B2B Marketplace</span>
-            <span className="text-border">|</span>
-            <Link href="/help-center" className="hover:text-primary transition-colors">Help Center</Link>
-            <Link href="/blog" className="hover:text-primary transition-colors">Trade Insights</Link>
-          </div>
-          <div className="flex items-center gap-3">
-            {/* Language Selector */}
-            <div className="relative group">
-              <button className="flex items-center gap-1 hover:text-primary transition-colors">
-                <Globe className="h-3.5 w-3.5" />
-                <span>English</span>
-                <ChevronDown className="h-3 w-3" />
-              </button>
-              <div className="absolute right-0 top-full pt-1 hidden group-hover:block">
-                <div className="bg-white rounded-lg shadow-lg border border-border p-1 min-w-[140px]">
-                  {LANGUAGES.map((lang) => (
-                    <button
-                      key={lang.code}
-                      className="flex items-center gap-2 w-full px-3 py-1.5 text-xs hover:bg-muted rounded transition-colors text-foreground"
-                    >
-                      <span>{lang.flag}</span>
-                      <span>{lang.name}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-            {/* Currency Selector */}
-            <div className="relative group">
-              <button className="flex items-center gap-1 hover:text-primary transition-colors">
-                <DollarSign className="h-3.5 w-3.5" />
-                <span>USD</span>
-                <ChevronDown className="h-3 w-3" />
-              </button>
-              <div className="absolute right-0 top-full pt-1 hidden group-hover:block">
-                <div className="bg-white rounded-lg shadow-lg border border-border p-1 min-w-[140px]">
-                  {CURRENCIES.map((cur) => (
-                    <button
-                      key={cur.code}
-                      className="flex items-center gap-2 w-full px-3 py-1.5 text-xs hover:bg-muted rounded transition-colors text-foreground"
-                    >
-                      <span>{cur.symbol}</span>
-                      <span>{cur.code} — {cur.name}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <span className="text-border">|</span>
-            {isAuthenticated && user ? (
-              <span className="font-medium text-foreground">Hi, {user.firstName}! <Link href={dashboardPath} className="text-primary hover:underline">Dashboard</Link></span>
-            ) : (
-              <>
-                <Link href="/login" className="flex items-center gap-1 hover:text-primary transition-colors font-medium">
-                  <LogIn className="h-3.5 w-3.5" /> Sign In
-                </Link>
-                <Link href="/register" className="flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full hover:bg-brand-700 transition-colors font-medium">
-                  <UserPlus className="h-3.5 w-3.5" /> Join Free
-                </Link>
-              </>
-            )}
-          </div>
-        </div>
-      </div>
-
       {/* Main Header */}
       <div className="container-wide">
         <div className="flex items-center justify-between h-16 gap-4">
@@ -246,56 +179,158 @@ export function Header() {
       {/* Navigation Bar */}
       <nav className="hidden lg:block border-t border-border/50">
         <div className="container-wide">
-          <div className="flex items-center h-11 gap-1">
-            {NAV_LINKS.map((link) => (
-              <div
-                key={link.label}
-                className="relative"
-                onMouseEnter={() => {
-                  if ("children" in link && link.children) setActiveDropdown(link.label);
-                }}
-                onMouseLeave={() => setActiveDropdown(null)}
-              >
-                <Link
-                  href={link.href}
-                  className={cn(
-                    "flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg transition-colors",
-                    "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                  )}
+          <div className="flex flex-wrap items-center justify-between min-h-11 py-1 gap-x-2 gap-y-1">
+            <div className="flex flex-wrap items-center gap-0.5">
+              {NAV_LINKS.map((link) => (
+                <div
+                  key={link.label}
+                  className="relative"
+                  onMouseEnter={() => {
+                    if ("children" in link && link.children) setActiveDropdown(link.label);
+                  }}
+                  onMouseLeave={() => setActiveDropdown(null)}
                 >
-                  {link.label}
-                  {"children" in link && link.children && (
-                    <ChevronDown className="h-3.5 w-3.5" />
+                  <Link
+                    href={link.href}
+                    className={cn(
+                      "flex items-center gap-1 px-2 xl:px-2.5 py-1.5 text-[13px] xl:text-sm font-medium rounded-lg transition-colors whitespace-nowrap",
+                      "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                    )}
+                  >
+                    {link.label}
+                    {"children" in link && link.children && (
+                      <ChevronDown className="h-3.5 w-3.5" />
+                    )}
+                  </Link>
+
+                  {/* Dropdown */}
+                  {"children" in link && link.children && activeDropdown === link.label && (
+                    <div className="absolute left-0 top-full pt-1 z-50">
+                      <motion.div
+                        initial={{ opacity: 0, y: -5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="bg-white rounded-xl shadow-lg border border-border p-2 min-w-[220px]"
+                      >
+                        {link.children.map((child) => (
+                          <Link
+                            key={child.label}
+                            href={child.href}
+                            className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-muted transition-colors text-sm text-muted-foreground hover:text-foreground"
+                          >
+                            <span>{child.label}</span>
+                          </Link>
+                        ))}
+                      </motion.div>
+                    </div>
                   )}
-                </Link>
+                </div>
+              ))}
+              <Link
+                href="/help-center"
+                className="flex items-center px-2 xl:px-2.5 py-1.5 text-[13px] xl:text-sm font-medium rounded-lg transition-colors whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-muted/50"
+              >
+                Help Center
+              </Link>
+              <Link
+                href="/blog"
+                className="flex items-center px-2 xl:px-2.5 py-1.5 text-[13px] xl:text-sm font-medium rounded-lg transition-colors whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-muted/50"
+              >
+                Trade Insights
+              </Link>
+            </div>
 
-                {/* Dropdown */}
-                {"children" in link && link.children && activeDropdown === link.label && (
-                  <div className="absolute left-0 top-full pt-1 z-50">
-                    <motion.div
-                      initial={{ opacity: 0, y: -5 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="bg-white rounded-xl shadow-lg border border-border p-2 min-w-[220px]"
-                    >
-                      {link.children.map((child) => (
-                        <Link
-                          key={child.label}
-                          href={child.href}
-                          className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-muted transition-colors text-sm text-muted-foreground hover:text-foreground"
-                        >
-                          <span>{child.label}</span>
-                        </Link>
-                      ))}
-                    </motion.div>
+            <div className="ml-auto flex items-center gap-2.5 text-xs text-muted-foreground shrink-0">
+              {/* Language Selector */}
+              <div className="relative group">
+                <button
+                  type="button"
+                  className="flex items-center gap-1 py-1 hover:text-primary transition-colors whitespace-nowrap"
+                >
+                  <Globe className="h-3.5 w-3.5" />
+                  <span>{selectedLanguage}</span>
+                  <ChevronDown className="h-3 w-3" />
+                </button>
+                <div className="absolute right-0 top-full pt-1 hidden group-hover:block z-50">
+                  <div className="bg-white rounded-lg shadow-lg border border-border p-1 min-w-[140px]">
+                    {LANGUAGES.map((lang) => (
+                      <button
+                        key={lang.code}
+                        type="button"
+                        onClick={() => setSelectedLanguage(lang.name)}
+                        className={cn(
+                          "flex items-center gap-2 w-full px-3 py-1.5 text-xs hover:bg-muted rounded transition-colors text-foreground",
+                          selectedLanguage === lang.name && "bg-muted font-medium text-primary"
+                        )}
+                      >
+                        <span>{lang.flag}</span>
+                        <span>{lang.name}</span>
+                      </button>
+                    ))}
                   </div>
-                )}
+                </div>
               </div>
-            ))}
 
-            <div className="ml-auto flex items-center gap-2">
+              {/* Currency Selector */}
+              <div className="relative group">
+                <button
+                  type="button"
+                  className="flex items-center gap-1 py-1 hover:text-primary transition-colors whitespace-nowrap"
+                >
+                  <DollarSign className="h-3.5 w-3.5" />
+                  <span>{selectedCurrency}</span>
+                  <ChevronDown className="h-3 w-3" />
+                </button>
+                <div className="absolute right-0 top-full pt-1 hidden group-hover:block z-50">
+                  <div className="bg-white rounded-lg shadow-lg border border-border p-1 min-w-[150px]">
+                    {CURRENCIES.map((cur) => (
+                      <button
+                        key={cur.code}
+                        type="button"
+                        onClick={() => setSelectedCurrency(cur.code)}
+                        className={cn(
+                          "flex items-center gap-2 w-full px-3 py-1.5 text-xs hover:bg-muted rounded transition-colors text-foreground",
+                          selectedCurrency === cur.code && "bg-muted font-medium text-primary"
+                        )}
+                      >
+                        <span>{cur.symbol}</span>
+                        <span>{cur.code} — {cur.name}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <span className="text-border">|</span>
+
+              {isAuthenticated && user ? (
+                <span className="font-medium text-foreground whitespace-nowrap">
+                  Hi, {user.firstName}!{" "}
+                  <Link href={dashboardPath} className="text-primary hover:underline">
+                    Dashboard
+                  </Link>
+                </span>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    className="flex items-center gap-1 hover:text-primary transition-colors font-medium whitespace-nowrap"
+                  >
+                    <LogIn className="h-3.5 w-3.5" /> Sign In
+                  </Link>
+                  <Link
+                    href="/register"
+                    className="flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full hover:bg-brand-700 transition-colors font-medium whitespace-nowrap"
+                  >
+                    <UserPlus className="h-3.5 w-3.5" /> Join Free
+                  </Link>
+                </>
+              )}
+
+              <span className="text-border">|</span>
+
               <Link
                 href="/register?type=supplier"
-                className="text-sm font-medium text-orange-600 hover:text-orange-700 transition-colors"
+                className="text-xs xl:text-sm font-medium text-orange-600 hover:text-orange-700 transition-colors whitespace-nowrap"
               >
                 Become a Supplier →
               </Link>
@@ -350,20 +385,35 @@ export function Header() {
             >
               <div className="p-4">
                 {/* Auth Buttons */}
-                <div className="flex gap-2 mb-6">
-                  <Link
-                    href="/login"
-                    className="flex-1 text-center py-2.5 border border-border rounded-lg text-sm font-medium hover:bg-muted transition-colors"
-                  >
-                    Sign In
-                  </Link>
-                  <Link
-                    href="/register"
-                    className="flex-1 text-center py-2.5 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors"
-                  >
-                    Join Free
-                  </Link>
-                </div>
+                {isAuthenticated && user ? (
+                  <div className="mb-6 p-3 rounded-lg bg-muted/50 flex items-center justify-between">
+                    <span className="text-sm font-medium text-foreground">Hi, {user.firstName}!</span>
+                    <Link
+                      href={dashboardPath}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="text-sm font-medium text-primary hover:underline"
+                    >
+                      Dashboard
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="flex gap-2 mb-6">
+                    <Link
+                      href="/login"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex-1 text-center py-2.5 border border-border rounded-lg text-sm font-medium hover:bg-muted transition-colors"
+                    >
+                      Sign In
+                    </Link>
+                    <Link
+                      href="/register"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex-1 text-center py-2.5 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-brand-700 transition-colors"
+                    >
+                      Join Free
+                    </Link>
+                  </div>
+                )}
 
                 {/* Nav Links */}
                 <nav className="space-y-1">
@@ -411,6 +461,47 @@ export function Header() {
                   >
                     Help Center
                   </Link>
+                  <Link
+                    href="/blog"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center gap-3 px-3 py-3 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                  >
+                    Trade Insights
+                  </Link>
+                </div>
+
+                <hr className="my-4 border-border" />
+
+                {/* Language & Currency */}
+                <div className="grid grid-cols-2 gap-2 mb-4">
+                  <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+                    <span>Language</span>
+                    <select
+                      value={selectedLanguage}
+                      onChange={(e) => setSelectedLanguage(e.target.value)}
+                      className="w-full rounded-lg border border-border bg-white px-2.5 py-2 text-xs font-medium text-foreground outline-none focus:border-primary"
+                    >
+                      {LANGUAGES.map((lang) => (
+                        <option key={lang.code} value={lang.name}>
+                          {lang.flag} {lang.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="flex flex-col gap-1 text-xs text-muted-foreground">
+                    <span>Currency</span>
+                    <select
+                      value={selectedCurrency}
+                      onChange={(e) => setSelectedCurrency(e.target.value)}
+                      className="w-full rounded-lg border border-border bg-white px-2.5 py-2 text-xs font-medium text-foreground outline-none focus:border-primary"
+                    >
+                      {CURRENCIES.map((cur) => (
+                        <option key={cur.code} value={cur.code}>
+                          {cur.symbol} {cur.code}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                 </div>
 
                 <hr className="my-4 border-border" />

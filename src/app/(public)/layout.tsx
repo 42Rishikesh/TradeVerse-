@@ -9,7 +9,7 @@ export default function PublicLayout({
   return (
     <>
       <Header />
-      <main className="flex-1 pt-[104px] lg:pt-[148px]">{children}</main>
+      <main className="flex-1 pt-[104px] lg:pt-[110px]">{children}</main>
       <Footer />
     </>
   );
