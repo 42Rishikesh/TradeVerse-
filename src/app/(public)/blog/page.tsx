@@ -69,11 +69,19 @@ export default function BlogPage() {
           >
             <Link href={`/blog/${featuredBlog.slug}`} className="group block">
               <div className="grid md:grid-cols-2 gap-8 bg-white border border-border rounded-xl shadow-sm hover:shadow-lg transition-shadow overflow-hidden">
-                <div className="relative h-64 md:h-auto bg-gradient-to-br from-brand-100 to-brand-200 flex items-center justify-center">
-                  <div className="text-center p-8">
-                    <BookOpen className="w-16 h-16 text-brand-400 mx-auto mb-4" />
-                    <p className="text-brand-600 font-medium">Featured Article</p>
-                  </div>
+                <div className="relative h-64 md:h-auto bg-gradient-to-br from-brand-100 to-brand-200 flex items-center justify-center overflow-hidden">
+                  {featuredBlog.coverImage ? (
+                    <img
+                      src={featuredBlog.coverImage}
+                      alt={featuredBlog.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  ) : (
+                    <div className="text-center p-8">
+                      <BookOpen className="w-16 h-16 text-brand-400 mx-auto mb-4" />
+                      <p className="text-brand-600 font-medium">Featured Article</p>
+                    </div>
+                  )}
                   <div className="absolute top-4 left-4">
                     <span className="px-3 py-1 bg-orange-500 text-white text-xs font-semibold rounded-full">
                       Featured
@@ -151,9 +159,17 @@ export default function BlogPage() {
             >
               <Link href={`/blog/${blog.slug}`} className="group block h-full">
                 <article className="bg-white border border-border rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden h-full flex flex-col">
-                  {/* Cover Image Placeholder */}
-                  <div className="relative h-48 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                    <BookOpen className="w-12 h-12 text-gray-300" />
+                  {/* Cover Image */}
+                  <div className="relative h-48 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center overflow-hidden">
+                    {blog.coverImage ? (
+                      <img
+                        src={blog.coverImage}
+                        alt={blog.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    ) : (
+                      <BookOpen className="w-12 h-12 text-gray-300" />
+                    )}
                     <div className="absolute top-3 left-3">
                       <span className="px-2.5 py-1 bg-brand-600 text-white text-xs font-semibold rounded-full">
                         {blog.category}

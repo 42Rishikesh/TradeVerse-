@@ -24,6 +24,8 @@ interface HeroSlide {
   secondaryCta: { label: string; href: string };
   gradient: string;
   accentGlow: string;
+  image: string;
+  imageAlt: string;
   cardTitle: string;
   highlights: string[];
   iconName: "shield" | "rfq" | "truck" | "supplier";
@@ -32,39 +34,41 @@ interface HeroSlide {
 const SLIDES: HeroSlide[] = [
   {
     id: "global-sourcing",
-    badge: "Global B2B Sourcing",
+    badge: "Industrial Design & Global Sourcing",
     title: "Source Quality Products Directly from",
     highlight: "Verified Manufacturers",
     description:
-      "Compare factory pricing, review supplier certifications, and streamline wholesale procurement across global markets.",
+      "Connect with industrial design labs and OEM factories for precision hardware, CNC enclosures, and wholesale manufacturing.",
     primaryCta: { label: "Explore Products", href: "/products" },
     secondaryCta: { label: "Browse Categories", href: "/categories" },
     gradient: "from-[#0f172a] via-[#1e3a5f] to-[#0f172a]",
     accentGlow: "bg-blue-500/15",
-    cardTitle: "Direct Factory Advantage",
+    image: "/images/hero/slide-1-industrial-design.jpg",
+    imageAlt: "3D Industrial Design hardware prototype and CNC aluminum engineering showcase",
+    cardTitle: "ID Engineering & Direct Factory",
     highlights: [
-      "Verified manufacturer profiles & audits",
+      "CAD prototypes & OEM production",
       "Transparent MOQ & tiered bulk pricing",
-      "Direct messaging with export teams",
     ],
     iconName: "shield",
   },
   {
     id: "rfq-marketplace",
-    badge: "Smart RFQ Matching",
+    badge: "Smart UI/UX RFQ Matching",
     title: "Post One Request. Receive",
     highlight: "Competing Quotes Fast",
     description:
-      "Share your specifications, target price, and quantity to get tailored proposals from qualified global suppliers.",
+      "Compare supplier proposals side by side in an intuitive workspace built for fast, transparent B2B procurement.",
     primaryCta: { label: "Get Quotes Now", href: "/rfq-marketplace" },
     secondaryCta: { label: "View Suppliers", href: "/suppliers" },
     gradient: "from-[#111827] via-[#1e293b] to-[#172554]",
     accentGlow: "bg-orange-500/15",
+    image: "/images/hero/slide-2-uiux-rfq.jpg",
+    imageAlt: "Modern B2B UI/UX analytics and quote comparison interface",
     cardTitle: "Faster Procurement Workflow",
     highlights: [
-      "Side-by-side supplier quote comparison",
-      "Custom OEM & private-label requests",
-      "Built-in negotiation & order tracking",
+      "Real-time quote comparison UI",
+      "Custom OEM & private-label specs",
     ],
     iconName: "rfq",
   },
@@ -74,35 +78,37 @@ const SLIDES: HeroSlide[] = [
     title: "Inspection, Customs &",
     highlight: "Global Freight Covered",
     description:
-      "Protect every cross-border shipment with pre-shipment quality inspections, compliance certification, and cargo insurance.",
+      "Protect every cross-border shipment with pre-shipment quality inspections, compliance certification, and real-time logistics tracking.",
     primaryCta: { label: "Trade Services", href: "/trade-services" },
     secondaryCta: { label: "Logistics Solutions", href: "/logistics" },
     gradient: "from-[#0f172a] via-[#164e63] to-[#0f172a]",
     accentGlow: "bg-cyan-500/15",
+    image: "/images/hero/slide-3-logistics-protection.jpg",
+    imageAlt: "Global multimodal freight logistics and live shipment telemetry visual",
     cardTitle: "Protected Trade Lifecycle",
     highlights: [
-      "Pre-shipment factory & lab inspections",
-      "CE, FDA & ISO compliance support",
-      "Air, sea & door-to-door freight tracking",
+      "Factory audits & lab testing",
+      "Sea, air & door-to-door tracking",
     ],
     iconName: "truck",
   },
   {
     id: "supplier-growth",
-    badge: "For Exporters & Factories",
+    badge: "Supplier Storefront Studio",
     title: "Showcase Your Catalog to",
     highlight: "International Buyers",
     description:
-      "Build a verified TradeVerse storefront, respond directly to live buyer RFQs, and expand into new export regions.",
+      "Launch a verified TradeVerse storefront with rich product visuals, respond to live RFQs, and scale export orders worldwide.",
     primaryCta: { label: "Become a Supplier", href: "/register?type=supplier" },
     secondaryCta: { label: "Trade Intelligence", href: "/trade-intelligence" },
     gradient: "from-[#1e1b4b] via-[#1e3a5f] to-[#0f172a]",
     accentGlow: "bg-indigo-500/15",
+    image: "/images/hero/slide-4-supplier-studio.jpg",
+    imageAlt: "Digital supplier storefront UI/UX and industrial product design catalog",
     cardTitle: "Scale Your Export Business",
     highlights: [
-      "Dedicated storefront & product catalog",
-      "Instant access to active buyer RFQs",
-      "Analytics on views, quotes & orders",
+      "Verified storefront & product showcase",
+      "Instant alerts on live buyer RFQs",
     ],
     iconName: "supplier",
   },
@@ -232,24 +238,27 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* Right Feature Card */}
+              {/* Right Visual Showcase Card */}
               <div className="lg:col-span-5 hidden sm:block">
-                <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 shadow-2xl">
-                  <div className="flex items-center gap-3 mb-5">
-                    <div className="w-11 h-11 rounded-xl bg-orange-500/20 border border-orange-400/30 flex items-center justify-center shrink-0">
-                      <SlideIcon className="h-5 w-5 text-orange-300" />
-                    </div>
-                    <div>
-                      <p className="text-xs uppercase tracking-wider text-blue-200 font-semibold">
-                        TradeVerse Advantage
-                      </p>
-                      <h2 className="text-lg font-bold text-white">{slide.cardTitle}</h2>
+                <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
+                    <img
+                      src={slide.image}
+                      alt={slide.imageAlt}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent" />
+                    <div className="absolute bottom-3 left-4 right-4 flex items-center gap-2.5">
+                      <div className="w-9 h-9 rounded-lg bg-orange-500/25 border border-orange-400/40 backdrop-blur-sm flex items-center justify-center shrink-0">
+                        <SlideIcon className="h-4 w-4 text-orange-300" />
+                      </div>
+                      <h2 className="text-base font-bold text-white truncate">{slide.cardTitle}</h2>
                     </div>
                   </div>
-                  <ul className="space-y-3">
+                  <ul className="px-4 py-3 flex flex-wrap gap-x-5 gap-y-1.5 bg-white/5">
                     {slide.highlights.map((point) => (
-                      <li key={point} className="flex items-start gap-2.5 text-sm text-gray-200">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0" />
+                      <li key={point} className="flex items-center gap-1.5 text-xs text-gray-200">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
                         <span>{point}</span>
                       </li>
                     ))}

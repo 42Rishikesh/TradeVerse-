@@ -28,7 +28,7 @@ export const MOCK_PRODUCTS: Product[] = [
     specifications: { "Connectivity": "WiFi 6 + 5G", "Processor": "ARM Cortex-A53", "Memory": "4GB DDR4", "Storage": "32GB eMMC", "Operating Temp": "-40°C to 85°C", "Certifications": "CE, FCC, RoHS" },
     priceMin: 45, priceMax: 89, currency: "USD", moq: 100, moqUnit: "pieces", leadTime: "15-20 days",
     countryOfOrigin: "China", countryFlag: "🇨🇳",
-    images: ["/images/products/iot-gateway-1.jpg", "/images/products/iot-gateway-2.jpg", "/images/products/iot-gateway-3.jpg"],
+    images: ["/images/products/iot-gateway-1.jpg"],
     isActive: true, viewCount: 15420, inquiryCount: 342, rating: 4.8, reviewCount: 89,
     isFeatured: true, isTrending: true, tags: ["IoT", "5G", "WiFi 6", "Industrial"], createdAt: "2025-12-15", updatedAt: "2026-01-10"
   },
@@ -39,7 +39,7 @@ export const MOCK_PRODUCTS: Product[] = [
     specifications: { "Material": "100% Organic Cotton", "Weight": "180 GSM", "Width": "58 inches", "Certification": "GOTS, OEKO-TEX" },
     priceMin: 3.5, priceMax: 8.2, currency: "USD", moq: 500, moqUnit: "meters", leadTime: "10-15 days",
     countryOfOrigin: "India", countryFlag: "🇮🇳",
-    images: ["/images/products/cotton-fabric-1.jpg", "/images/products/cotton-fabric-2.jpg"],
+    images: ["/images/products/cotton-fabric-1.jpg"],
     isActive: true, viewCount: 12800, inquiryCount: 256, rating: 4.7, reviewCount: 67,
     isFeatured: true, isTrending: false, tags: ["Organic", "Cotton", "GOTS", "Sustainable"], createdAt: "2025-11-20", updatedAt: "2026-01-05"
   },
@@ -50,7 +50,7 @@ export const MOCK_PRODUCTS: Product[] = [
     specifications: { "Axes": "5-Axis", "Spindle Speed": "24,000 RPM", "Table Size": "800x500mm", "Accuracy": "±0.003mm", "Control": "Siemens 840D" },
     priceMin: 85000, priceMax: 145000, currency: "USD", moq: 1, moqUnit: "unit", leadTime: "45-60 days",
     countryOfOrigin: "Germany", countryFlag: "🇩🇪",
-    images: ["/images/products/cnc-machine-1.jpg", "/images/products/cnc-machine-2.jpg"],
+    images: ["/images/products/cnc-machine-1.jpg"],
     isActive: true, viewCount: 8900, inquiryCount: 45, rating: 4.9, reviewCount: 23,
     isFeatured: true, isTrending: true, tags: ["CNC", "5-Axis", "Precision", "Manufacturing"], createdAt: "2025-10-05", updatedAt: "2025-12-20"
   },
@@ -61,7 +61,7 @@ export const MOCK_PRODUCTS: Product[] = [
     specifications: { "Material": "Natural Marble", "Finish": "Polished", "Thickness": "20mm / 30mm", "Size": "2400x1200mm", "Water Absorption": "<0.2%" },
     priceMin: 65, priceMax: 120, currency: "USD", moq: 50, moqUnit: "sqm", leadTime: "20-30 days",
     countryOfOrigin: "Turkey", countryFlag: "🇹🇷",
-    images: ["/images/products/marble-1.jpg", "/images/products/marble-2.jpg"],
+    images: ["/images/products/marble-1.jpg"],
     isActive: true, viewCount: 6700, inquiryCount: 189, rating: 4.6, reviewCount: 45,
     isFeatured: true, isTrending: false, tags: ["Marble", "Calacatta", "Natural Stone", "Luxury"], createdAt: "2025-09-18", updatedAt: "2025-11-30"
   },
@@ -72,7 +72,7 @@ export const MOCK_PRODUCTS: Product[] = [
     specifications: { "Chemistry": "LiFePO4 (LFP)", "Voltage": "72V", "Capacity": "100Ah", "Cycle Life": ">3000 cycles", "BMS": "Integrated" },
     priceMin: 1200, priceMax: 2800, currency: "USD", moq: 10, moqUnit: "modules", leadTime: "25-35 days",
     countryOfOrigin: "United States", countryFlag: "🇺🇸",
-    images: ["/images/products/ev-battery-1.jpg", "/images/products/ev-battery-2.jpg"],
+    images: ["/images/products/ev-battery-1.jpg"],
     isActive: true, viewCount: 18200, inquiryCount: 567, rating: 4.9, reviewCount: 134,
     isFeatured: true, isTrending: true, tags: ["EV", "Battery", "LFP", "Electric Vehicle"], createdAt: "2025-08-22", updatedAt: "2026-01-15"
   },
@@ -83,7 +83,7 @@ export const MOCK_PRODUCTS: Product[] = [
     specifications: { "Grade": "A (Premium)", "Moisture": "20-22%", "Packaging": "5kg cartons", "Shelf Life": "12 months", "Certification": "HACCP, ISO 22000" },
     priceMin: 8, priceMax: 15, currency: "USD", moq: 1000, moqUnit: "kg", leadTime: "7-14 days",
     countryOfOrigin: "United Arab Emirates", countryFlag: "🇦🇪",
-    images: ["/images/products/dates-1.jpg", "/images/products/dates-2.jpg"],
+    images: ["/images/products/dates-1.jpg"],
     isActive: true, viewCount: 9400, inquiryCount: 234, rating: 4.8, reviewCount: 78,
     isFeatured: true, isTrending: false, tags: ["Dates", "Medjool", "Organic", "Food"], createdAt: "2025-07-10", updatedAt: "2025-12-01"
   },
@@ -94,7 +94,7 @@ export const MOCK_PRODUCTS: Product[] = [
     specifications: { "Grade": "1", "Screen": "18", "Moisture": "12.5%", "Defect": "<5%", "Origin": "Central Highlands" },
     priceMin: 1.8, priceMax: 3.2, currency: "USD", moq: 5000, moqUnit: "kg", leadTime: "14-21 days",
     countryOfOrigin: "Vietnam", countryFlag: "🇻🇳",
-    images: ["/images/products/coffee-1.jpg", "/images/products/coffee-2.jpg"],
+    images: ["/images/products/coffee-1.svg"],
     isActive: true, viewCount: 7600, inquiryCount: 198, rating: 4.5, reviewCount: 56,
     isFeatured: false, isTrending: true, tags: ["Coffee", "Robusta", "Green Beans"], createdAt: "2025-06-15", updatedAt: "2025-11-20"
   },
@@ -105,7 +105,7 @@ export const MOCK_PRODUCTS: Product[] = [
     specifications: { "Size": "15.6 inch", "Resolution": "3840x2160 (4K)", "Type": "AMOLED Flexible", "Thickness": "0.8mm", "Color Gamut": "100% DCI-P3" },
     priceMin: 180, priceMax: 420, currency: "USD", moq: 50, moqUnit: "pieces", leadTime: "20-30 days",
     countryOfOrigin: "Japan", countryFlag: "🇯🇵",
-    images: ["/images/products/oled-display-1.jpg", "/images/products/oled-display-2.jpg"],
+    images: ["/images/products/oled-display-1.svg"],
     isActive: true, viewCount: 21300, inquiryCount: 456, rating: 4.9, reviewCount: 112,
     isFeatured: true, isTrending: true, tags: ["OLED", "4K", "Display", "Flexible"], createdAt: "2025-05-08", updatedAt: "2026-01-12"
   },

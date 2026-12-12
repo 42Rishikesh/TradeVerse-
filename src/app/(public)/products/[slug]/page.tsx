@@ -53,8 +53,16 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
           <div className="lg:col-span-2">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl border border-border overflow-hidden">
               {/* Main Image */}
-              <div className="relative aspect-[16/10] bg-gradient-to-br from-blue-50 to-orange-50">
-                <div className="absolute inset-0 flex items-center justify-center text-6xl opacity-20">📦</div>
+              <div className="relative aspect-[16/10] bg-gradient-to-br from-blue-50 to-orange-50 overflow-hidden">
+                {product.images?.[selectedImage] || product.images?.[0] ? (
+                  <img
+                    src={product.images[selectedImage] || product.images[0]}
+                    alt={product.title}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center text-6xl opacity-20">📦</div>
+                )}
                 <div className="absolute top-4 left-4 flex flex-col gap-2">
                   {product.isTrending && <span className="bg-orange-500 text-white text-xs font-semibold px-3 py-1 rounded-full">🔥 Trending</span>}
                   {product.company.isVerified && <span className="bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1"><ShieldCheck className="h-3.5 w-3.5" /> Verified Supplier</span>}
@@ -73,16 +81,20 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
               </div>
               {/* Thumbnails */}
               <div className="flex gap-2 p-4">
-                {[0, 1, 2, 3].map((i) => (
+                {(product.images?.length ? product.images : [null]).map((img, i) => (
                   <button
                     key={i}
                     onClick={() => setSelectedImage(i)}
                     className={cn(
-                      "w-16 h-16 rounded-lg bg-gradient-to-br from-blue-50 to-orange-50 border-2 transition-all flex items-center justify-center text-lg opacity-30",
+                      "w-16 h-16 rounded-lg bg-gradient-to-br from-blue-50 to-orange-50 border-2 transition-all flex items-center justify-center overflow-hidden",
                       selectedImage === i ? "border-primary" : "border-transparent hover:border-border"
                     )}
                   >
-                    📦
+                    {img ? (
+                      <img src={img} alt={`${product.title} ${i + 1}`} className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="text-lg opacity-30">📦</span>
+                    )}
                   </button>
                 ))}
               </div>

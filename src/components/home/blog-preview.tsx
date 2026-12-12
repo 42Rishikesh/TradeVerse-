@@ -34,7 +34,14 @@ export function BlogPreview() {
               className="group"
             >
               <Link href={`/blog/${post.slug}`} className="block bg-white rounded-2xl border border-border overflow-hidden hover:shadow-xl hover:border-primary/20 transition-all duration-300 h-full">
-                <div className="aspect-[16/9] bg-gradient-to-br from-blue-50 to-blue-100 relative">
+                <div className="aspect-[16/9] bg-gradient-to-br from-blue-50 to-blue-100 relative overflow-hidden">
+                  {post.coverImage && (
+                    <img
+                      src={post.coverImage}
+                      alt={post.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  )}
                   <span className="absolute top-3 left-3 bg-blue-600 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">
                     {post.category}
                   </span>

@@ -26,8 +26,16 @@ export function ProductCard({ product, index = 0, view = "grid" }: ProductCardPr
         className="group bg-white rounded-2xl border border-border overflow-hidden hover:shadow-lg hover:border-primary/20 transition-all duration-300"
       >
         <div className="flex flex-col sm:flex-row">
-          <div className="relative w-full sm:w-56 aspect-[4/3] sm:aspect-auto bg-gradient-to-br from-blue-50 to-orange-50 shrink-0">
-            <div className="absolute inset-0 flex items-center justify-center text-4xl opacity-20">📦</div>
+          <div className="relative w-full sm:w-56 aspect-[4/3] sm:aspect-auto bg-gradient-to-br from-blue-50 to-orange-50 shrink-0 overflow-hidden">
+            {product.images?.[0] ? (
+              <img
+                src={product.images[0]}
+                alt={product.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center text-4xl opacity-20">📦</div>
+            )}
             {product.isTrending && (
               <span className="absolute top-2 left-2 bg-orange-500 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">🔥 Trending</span>
             )}
@@ -97,7 +105,15 @@ export function ProductCard({ product, index = 0, view = "grid" }: ProductCardPr
     >
       <div className="bg-white rounded-2xl border border-border overflow-hidden hover:shadow-xl hover:shadow-primary/5 hover:border-primary/20 transition-all duration-300 h-full flex flex-col">
         <div className="relative aspect-[4/3] bg-gradient-to-br from-blue-50 to-orange-50 overflow-hidden">
-          <div className="absolute inset-0 flex items-center justify-center text-4xl opacity-20">📦</div>
+          {product.images?.[0] ? (
+            <img
+              src={product.images[0]}
+              alt={product.title}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center text-4xl opacity-20">📦</div>
+          )}
           <div className="absolute top-3 left-3 flex flex-col gap-1.5">
             {product.isTrending && <span className="bg-orange-500 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">🔥 Trending</span>}
             {product.company.isVerified && <span className="bg-blue-600 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1"><ShieldCheck className="h-3 w-3" /> Verified</span>}

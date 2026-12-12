@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="120" y1="100" x2="680" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="45%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="140" y1="220" x2="660" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#fb923c" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="510" rx="260" ry="26" fill="#cbd5e1" opacity="0.6"/>
+  <path d="M120 130C260 95 540 95 680 130V455C540 420 260 420 120 455V130Z" fill="#0f172a" stroke="#334155" stroke-width="6"/>
+  <path d="M138 148C268 117 532 117 662 148V435C532 404 268 404 138 435V148Z" fill="url(#screen)"/>
+  <path d="M138 300C230 220 340 360 440 270C530 190 600 250 662 215V435C532 404 268 404 138 435V300Z" fill="url(#wave)"/>
+  <rect x="180" y="175" width="170" height="86" rx="14" fill="white" fill-opacity="0.14" stroke="white" stroke-opacity="0.28"/>
+  <rect x="200" y="198" width="90" height="10" rx="5" fill="white" fill-opacity="0.8"/>
+  <rect x="200" y="218" width="130" height="8" rx="4" fill="#93c5fd" fill-opacity="0.7"/>
+  <rect x="200" y="234" width="68" height="14" rx="7" fill="#fb923c"/>
+  <rect x="460" y="185" width="160" height="110" rx="14" fill="white" fill-opacity="0.12" stroke="white" stroke-opacity="0.25"/>
+  <circle cx="540" cy="240" r="32" stroke="#38bdf8" stroke-width="8" stroke-dasharray="145 55"/>
+  <path d="M350 430H450L475 505H325L350 430Z" fill="#475569"/>
+  <rect x="295" y="498" width="210" height="14" rx="7" fill="#334155"/>
+</svg>

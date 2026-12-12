@@ -85,9 +85,17 @@ export function FeaturedProducts() {
               <div className="bg-white rounded-2xl border border-border overflow-hidden hover:shadow-xl hover:shadow-primary/5 hover:border-primary/20 transition-all duration-300">
                 {/* Image */}
                 <div className="relative aspect-[4/3] bg-gradient-to-br from-blue-50 to-orange-50 overflow-hidden">
-                  <div className="absolute inset-0 flex items-center justify-center text-4xl opacity-20">
-                    📦
-                  </div>
+                  {product.images?.[0] ? (
+                    <img
+                      src={product.images[0]}
+                      alt={product.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-4xl opacity-20">
+                      📦
+                    </div>
+                  )}
 
                   {/* Badges */}
                   <div className="absolute top-3 left-3 flex flex-col gap-1.5">

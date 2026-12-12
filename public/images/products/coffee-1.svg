@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="cbg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7fee7"/>
+      <stop offset="100%" stop-color="#ecfccb"/>
+    </linearGradient>
+    <linearGradient id="sack" x1="190" y1="160" x2="460" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d6b88d"/>
+      <stop offset="100%" stop-color="#a67c52"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#cbg)"/>
+  <ellipse cx="410" cy="495" rx="250" ry="30" fill="#d9e4c7"/>
+  <path d="M210 185C210 155 430 155 430 185L455 440C455 475 185 475 185 440L210 185Z" fill="url(#sack)" stroke="#8c6239" stroke-width="4"/>
+  <ellipse cx="320" cy="190" rx="110" ry="26" fill="#8c6239"/>
+  <ellipse cx="520" cy="435" rx="118" ry="48" fill="#ffffff" stroke="#cbd5e1" stroke-width="5"/>
+  <ellipse cx="520" cy="422" rx="96" ry="34" fill="#65a30d" fill-opacity="0.25"/>
+  <g fill="#6b8e23" stroke="#4d6b16" stroke-width="2">
+    <ellipse cx="285" cy="192" rx="18" ry="12" transform="rotate(-15 285 192)"/>
+    <ellipse cx="320" cy="186" rx="18" ry="12" transform="rotate(10 320 186)"/>
+    <ellipse cx="355" cy="192" rx="18" ry="12" transform="rotate(25 355 192)"/>
+    <ellipse cx="305" cy="204" rx="18" ry="12" transform="rotate(-8 305 204)"/>
+    <ellipse cx="340" cy="204" rx="18" ry="12" transform="rotate(14 340 204)"/>
+    <ellipse cx="485" cy="422" rx="17" ry="11" transform="rotate(-20 485 422)"/>
+    <ellipse cx="520" cy="415" rx="17" ry="11" transform="rotate(8 520 415)"/>
+    <ellipse cx="555" cy="422" rx="17" ry="11" transform="rotate(24 555 422)"/>
+    <ellipse cx="505" cy="432" rx="17" ry="11" transform="rotate(12 505 432)"/>
+    <ellipse cx="540" cy="432" rx="17" ry="11" transform="rotate(-10 540 432)"/>
+    <ellipse cx="430" cy="472" rx="16" ry="10" transform="rotate(18 430 472)"/>
+    <ellipse cx="465" cy="482" rx="16" ry="10" transform="rotate(-22 465 482)"/>
+  </g>
+</svg>

@@ -49,10 +49,18 @@ export function TrendingProducts() {
                 href={`/products/${product.slug}`}
                 className="group block bg-white rounded-2xl border border-border overflow-hidden hover:shadow-lg hover:border-primary/20 transition-all duration-300"
               >
-                <div className="relative aspect-square bg-gradient-to-br from-blue-50 to-orange-50">
-                  <div className="absolute inset-0 flex items-center justify-center text-3xl opacity-20">
-                    📦
-                  </div>
+                <div className="relative aspect-square bg-gradient-to-br from-blue-50 to-orange-50 overflow-hidden">
+                  {product.images?.[0] ? (
+                    <img
+                      src={product.images[0]}
+                      alt={product.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-3xl opacity-20">
+                      📦
+                    </div>
+                  )}
                   <div className="absolute top-2 left-2 bg-orange-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
                     🔥 #{index + 1}
                   </div>
