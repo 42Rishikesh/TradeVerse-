@@ -116,8 +116,8 @@ export function ProductCard({ product, index = 0, view = "grid" }: ProductCardPr
             <Link href={`/products/${product.slug}`}>{product.title}</Link>
           </h3>
           <div className="mt-2.5">
-            <span className="text-lg font-bold text-foreground">${product.priceMin.toLocaleString()}</span>
-            <span className="text-sm text-muted-foreground"> - ${product.priceMax.toLocaleString()}</span>
+            <span className="text-lg font-bold text-foreground">${product.priceMin.toLocaleString("en-US")}</span>
+            <span className="text-sm text-muted-foreground"> - ${product.priceMax.toLocaleString("en-US")}</span>
             <span className="text-xs text-muted-foreground ml-1">/ {product.moqUnit}</span>
           </div>
           <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">

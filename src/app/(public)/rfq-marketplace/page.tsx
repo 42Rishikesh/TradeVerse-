@@ -261,7 +261,7 @@ export default function RFQMarketplacePage() {
                 <div className="grid grid-cols-2 gap-3 mb-4">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <Package className="w-4 h-4" />
-                    <span>{rfq.quantity.toLocaleString()} {rfq.unit}</span>
+                    <span>{rfq.quantity.toLocaleString("en-US")} {rfq.unit}</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <MapPin className="w-4 h-4" />

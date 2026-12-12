@@ -68,7 +68,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                   </button>
                 </div>
                 <div className="absolute bottom-4 right-4 bg-black/60 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full flex items-center gap-1">
-                  <Eye className="h-3.5 w-3.5" /> {product.viewCount.toLocaleString()} views
+                  <Eye className="h-3.5 w-3.5" /> {product.viewCount.toLocaleString("en-US")} views
                 </div>
               </div>
               {/* Thumbnails */}
@@ -191,7 +191,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                 <div className="flex justify-between">
                   <span className="text-sm text-muted-foreground">Price Range</span>
                   <span className="text-lg font-bold text-foreground">
-                    ${product.priceMin.toLocaleString()} - ${product.priceMax.toLocaleString()} <span className="text-sm font-normal text-muted-foreground">/ {product.moqUnit}</span>
+                    ${product.priceMin.toLocaleString("en-US")} - ${product.priceMax.toLocaleString("en-US")} <span className="text-sm font-normal text-muted-foreground">/ {product.moqUnit}</span>
                   </span>
                 </div>
                 <div className="flex justify-between">

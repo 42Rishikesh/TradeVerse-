@@ -83,7 +83,7 @@ export default function BlogDetailClient({ blog, relatedBlogs }: BlogDetailClien
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Eye className="w-4 h-4" />
-                  {blog.viewCount.toLocaleString()} views
+                  {blog.viewCount.toLocaleString("en-US")} views
                 </span>
               </div>
             </div>

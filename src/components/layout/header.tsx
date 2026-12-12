@@ -179,8 +179,8 @@ export function Header() {
       {/* Navigation Bar */}
       <nav className="hidden lg:block border-t border-border/50">
         <div className="container-wide">
-          <div className="flex flex-wrap items-center justify-between min-h-11 py-1 gap-x-2 gap-y-1">
-            <div className="flex flex-wrap items-center gap-0.5">
+          <div className="flex flex-wrap xl:flex-nowrap items-center justify-between min-h-11 py-1 gap-x-2 gap-y-1">
+            <div className="flex flex-wrap xl:flex-nowrap items-center gap-0.5">
               {NAV_LINKS.map((link) => (
                 <div
                   key={link.label}
@@ -193,13 +193,13 @@ export function Header() {
                   <Link
                     href={link.href}
                     className={cn(
-                      "flex items-center gap-1 px-2 xl:px-2.5 py-1.5 text-[13px] xl:text-sm font-medium rounded-lg transition-colors whitespace-nowrap",
+                      "flex items-center gap-1 px-1.5 2xl:px-2.5 py-1.5 text-xs 2xl:text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap",
                       "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                     )}
                   >
                     {link.label}
                     {"children" in link && link.children && (
-                      <ChevronDown className="h-3.5 w-3.5" />
+                      <ChevronDown className="h-3 w-3 2xl:h-3.5 2xl:w-3.5" />
                     )}
                   </Link>
 
@@ -227,19 +227,19 @@ export function Header() {
               ))}
               <Link
                 href="/help-center"
-                className="flex items-center px-2 xl:px-2.5 py-1.5 text-[13px] xl:text-sm font-medium rounded-lg transition-colors whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                className="flex items-center px-1.5 2xl:px-2.5 py-1.5 text-xs 2xl:text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-muted/50"
               >
                 Help Center
               </Link>
               <Link
                 href="/blog"
-                className="flex items-center px-2 xl:px-2.5 py-1.5 text-[13px] xl:text-sm font-medium rounded-lg transition-colors whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                className="flex items-center px-1.5 2xl:px-2.5 py-1.5 text-xs 2xl:text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-muted/50"
               >
                 Trade Insights
               </Link>
             </div>
 
-            <div className="ml-auto flex items-center gap-2.5 text-xs text-muted-foreground shrink-0">
+            <div className="ml-auto flex items-center gap-1.5 2xl:gap-2.5 text-xs text-muted-foreground shrink-0">
               {/* Language Selector */}
               <div className="relative group">
                 <button
@@ -319,7 +319,7 @@ export function Header() {
                   </Link>
                   <Link
                     href="/register"
-                    className="flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full hover:bg-brand-700 transition-colors font-medium whitespace-nowrap"
+                    className="flex items-center gap-1 bg-primary text-primary-foreground px-2.5 py-1 rounded-full hover:bg-brand-700 transition-colors font-medium whitespace-nowrap"
                   >
                     <UserPlus className="h-3.5 w-3.5" /> Join Free
                   </Link>
@@ -330,7 +330,7 @@ export function Header() {
 
               <Link
                 href="/register?type=supplier"
-                className="text-xs xl:text-sm font-medium text-orange-600 hover:text-orange-700 transition-colors whitespace-nowrap"
+                className="text-xs 2xl:text-[13px] font-medium text-orange-600 hover:text-orange-700 transition-colors whitespace-nowrap"
               >
                 Become a Supplier →
               </Link>

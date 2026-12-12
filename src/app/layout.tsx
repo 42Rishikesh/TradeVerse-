@@ -4,7 +4,7 @@ import { Providers } from "./providers";
 
 export const metadata: Metadata = {
   title: {
-    default: "TradeVerse — World's Leading B2B Import-Export Marketplace",
+    default: "TradeVerse — Global B2B Import-Export Marketplace",
     template: "%s | TradeVerse",
   },
   description:

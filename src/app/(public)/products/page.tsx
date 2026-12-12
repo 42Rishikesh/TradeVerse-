@@ -170,7 +170,7 @@ export default function ProductsPage() {
                     <span className="flex items-center gap-1.5"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading...</span>
                   ) : (
                     <>Showing <span className="font-semibold text-foreground">{startItem}-{endItem}</span> of{" "}
-                    <span className="font-semibold text-foreground">{totalProducts.toLocaleString()}</span> products</>
+                    <span className="font-semibold text-foreground">{totalProducts.toLocaleString("en-US")}</span> products</>
                   )}
                 </span>
               </div>

@@ -71,7 +71,7 @@ export function PopularCategories() {
                     {category.name}
                   </h3>
                   <span className="text-xs text-muted-foreground">
-                    {category.productCount.toLocaleString()} products
+                    {category.productCount.toLocaleString("en-US")} products
                   </span>
                 </Link>
               </motion.div>

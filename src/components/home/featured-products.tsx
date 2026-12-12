@@ -129,10 +129,10 @@ export function FeaturedProducts() {
                   {/* Price */}
                   <div className="mt-2.5">
                     <span className="text-lg font-bold text-foreground">
-                      ${product.priceMin.toLocaleString()}
+                      ${product.priceMin.toLocaleString("en-US")}
                     </span>
                     <span className="text-sm text-muted-foreground">
-                      {" "}- ${product.priceMax.toLocaleString()}
+                      {" "}- ${product.priceMax.toLocaleString("en-US")}
                     </span>
                     <span className="text-xs text-muted-foreground ml-1">
                       / {product.moqUnit}

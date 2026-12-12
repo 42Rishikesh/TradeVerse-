@@ -38,7 +38,7 @@ export default function CategoriesPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">{cat.name}</h3>
-                    <p className="text-sm text-muted-foreground mt-0.5">{cat.productCount.toLocaleString()} products</p>
+                    <p className="text-sm text-muted-foreground mt-0.5">{cat.productCount.toLocaleString("en-US")} products</p>
                     <span className="inline-flex items-center gap-1 text-xs text-primary mt-2 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
                       Browse <ArrowRight className="h-3 w-3" />
                     </span>

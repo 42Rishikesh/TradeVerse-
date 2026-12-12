@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FOOTER_LINKS, SITE_NAME, PLATFORM_STATS } from "@/lib/constants";
+import { FOOTER_LINKS, SITE_NAME } from "@/lib/constants";
 import {
   Building2, Mail, Phone, MapPin,
   Globe, MessageCircle, Link2, Camera, Play,
@@ -22,9 +22,9 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm text-gray-400 leading-relaxed mb-6 max-w-sm">
-              The world&apos;s leading B2B import-export marketplace. Connect with
-              verified suppliers, source quality products, and grow your global
-              trade business.
+              The global B2B import-export marketplace. Connect with verified
+              suppliers, source quality products, and Scale your B2B business
+              globally
             </p>
 
             {/* Contact Info */}
@@ -33,13 +33,13 @@ export function Footer() {
                 <Mail className="h-4 w-4 shrink-0" />
                 support@tradeverse.com
               </a>
-              <a href="tel:+18001234567" className="flex items-center gap-2.5 text-gray-400 hover:text-white transition-colors">
+              <a href="tel:+919000400701" className="flex items-center gap-2.5 text-gray-400 hover:text-white transition-colors">
                 <Phone className="h-4 w-4 shrink-0" />
-                +1 (800) 123-4567
+                +91 90004 00701
               </a>
               <span className="flex items-center gap-2.5 text-gray-400">
                 <MapPin className="h-4 w-4 shrink-0" />
-                San Francisco, CA · Dubai · Shanghai
+                India
               </span>
             </div>
 
@@ -135,26 +135,6 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
-      </div>
-
-      {/* Trust Bar */}
-      <div className="border-t border-white/10">
-        <div className="container-wide py-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            {PLATFORM_STATS.map((stat) => (
-              <div key={stat.label}>
-                <div className="text-2xl font-bold text-white">
-                  {stat.value >= 1000000
-                    ? `${(stat.value / 1000000).toFixed(1)}M${stat.suffix}`
-                    : stat.value >= 1000
-                    ? `${(stat.value / 1000).toFixed(0)}K${stat.suffix}`
-                    : `${stat.value}${stat.suffix}`}
-                </div>
-                <div className="text-xs text-gray-400 mt-1">{stat.label}</div>
-              </div>
-            ))}
           </div>
         </div>
       </div>
