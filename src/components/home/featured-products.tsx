@@ -5,15 +5,21 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { MOCK_PRODUCTS } from "@/lib/mock-data";
 import {
-  Heart, MessageSquare, Star, ShieldCheck, Award,
+  Heart, MessageSquare, Star, ShieldCheck,
   ArrowRight, ChevronLeft, ChevronRight,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, formatConvertedPrice } from "@/lib/utils";
+import { usePreferencesStore } from "@/lib/store/preferences-store";
+import { useWishlistStore } from "@/lib/store/wishlist-store";
+import { TRANSLATIONS } from "@/lib/i18n";
 
 export function FeaturedProducts() {
   const featured = MOCK_PRODUCTS.filter((p) => p.isFeatured);
   const [startIndex, setStartIndex] = useState(0);
   const visibleCount = 4;
+  const { language, currency } = usePreferencesStore();
+  const { items: wishlistItems, toggleItem } = useWishlistStore();
+  const s = (TRANSLATIONS[language] ?? TRANSLATIONS.en).sections;
 
   const next = () => {
     setStartIndex((prev) => Math.min(prev + 1, featured.length - visibleCount));
@@ -34,7 +40,7 @@ export function FeaturedProducts() {
               viewport={{ once: true }}
               className="text-sm font-semibold text-orange-500 uppercase tracking-wider"
             >
-              Curated for You
+              {s.curatedSelection}
             </motion.span>
             <motion.h2
               initial={{ opacity: 0, y: 10 }}
@@ -43,7 +49,7 @@ export function FeaturedProducts() {
               transition={{ delay: 0.1 }}
               className="text-3xl md:text-4xl font-bold text-foreground mt-2"
             >
-              Featured Products
+              {s.featuredProducts}
             </motion.h2>
           </div>
           <div className="flex items-center gap-2">
@@ -65,7 +71,7 @@ export function FeaturedProducts() {
               href="/products"
               className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-primary hover:text-brand-700 transition-colors ml-2"
             >
-              View All
+              {s.viewAll}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -112,12 +118,38 @@ export function FeaturedProducts() {
                   </div>
 
                   {/* Favorite */}
-                  <button className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center hover:bg-white hover:scale-110 transition-all shadow-sm">
-                    <Heart className="h-4 w-4 text-gray-400 hover:text-red-500 transition-colors" />
-                  </button>
+                  {(() => {
+                    const isSaved = wishlistItems.some((item) => item.id === product.id);
+                    return (
+                      <button
+                        type="button"
+                        aria-label={isSaved ? "Remove from wishlist" : "Add to wishlist"}
+                        onClick={() =>
+                          toggleItem({
+                            id: product.id,
+                            slug: product.slug,
+                            title: product.title,
+                            priceMin: product.priceMin,
+                            priceMax: product.priceMax,
+                            moqUnit: product.moqUnit,
+                            image: product.images?.[0],
+                            companyName: product.company.name,
+                          })
+                        }
+                        className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center hover:bg-white hover:scale-110 transition-all shadow-sm"
+                      >
+                        <Heart
+                          className={cn(
+                            "h-4 w-4 transition-colors",
+                            isSaved ? "text-red-500 fill-red-500" : "text-gray-400 hover:text-red-500"
+                          )}
+                        />
+                      </button>
+                    );
+                  })()}
 
                   {/* Quick View Overlay */}
-                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors" />
+                  <div className="pointer-events-none absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors" />
                 </div>
 
                 {/* Content */}
@@ -137,10 +169,10 @@ export function FeaturedProducts() {
                   {/* Price */}
                   <div className="mt-2.5">
                     <span className="text-lg font-bold text-foreground">
-                      ${product.priceMin.toLocaleString("en-US")}
+                      {formatConvertedPrice(product.priceMin, currency)}
                     </span>
                     <span className="text-sm text-muted-foreground">
-                      {" "}- ${product.priceMax.toLocaleString("en-US")}
+                      {" "}- {formatConvertedPrice(product.priceMax, currency)}
                     </span>
                     <span className="text-xs text-muted-foreground ml-1">
                       / {product.moqUnit}

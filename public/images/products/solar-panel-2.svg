@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  
+    <rect x="130" y="95" width="540" height="410" rx="18" fill="#0f172a" stroke="#94a3b8" stroke-width="10"/>
+    <g fill="#1e3a8a" stroke="#38bdf8" stroke-width="2">
+      <rect x="160" y="125" width="110" height="105" rx="6"/><rect x="285" y="125" width="110" height="105" rx="6"/>
+      <rect x="410" y="125" width="110" height="105" rx="6"/><rect x="535" y="125" width="105" height="105" rx="6"/>
+      <rect x="160" y="245" width="110" height="105" rx="6"/><rect x="285" y="245" width="110" height="105" rx="6"/>
+      <rect x="410" y="245" width="110" height="105" rx="6"/><rect x="535" y="245" width="105" height="105" rx="6"/>
+      <rect x="160" y="365" width="110" height="105" rx="6"/><rect x="285" y="365" width="110" height="105" rx="6"/>
+      <rect x="410" y="365" width="110" height="105" rx="6"/><rect x="535" y="365" width="105" height="105" rx="6"/>
+    </g>
+    <rect x="175" y="490" width="450" height="18" rx="9" fill="#f97316"/>
+  
+</svg>

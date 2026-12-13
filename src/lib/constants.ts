@@ -24,7 +24,8 @@ export const NAV_LINKS = [
       { label: "Insurance", href: "/trade-services#insurance", icon: "Shield" },
     ],
   },
-  { label: "Trade Intelligence", href: "/trade-intelligence" },
+  // Temporarily hidden while user works on Trade Intelligence later
+  // { label: "Trade Intelligence", href: "/trade-intelligence" },
   { label: "Blog", href: "/blog" },
 ] as const;
 
@@ -34,7 +35,8 @@ export const FOOTER_LINKS = {
     { label: "Suppliers", href: "/suppliers" },
     { label: "Categories", href: "/categories" },
     { label: "RFQ Marketplace", href: "/rfq-marketplace" },
-    { label: "Trade Intelligence", href: "/trade-intelligence" },
+    // Temporarily hidden while user works on Trade Intelligence later
+    // { label: "Trade Intelligence", href: "/trade-intelligence" },
   ],
   services: [
     { label: "Trade Services", href: "/trade-services" },

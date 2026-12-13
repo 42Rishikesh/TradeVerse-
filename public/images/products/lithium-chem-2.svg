@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  
+    <circle cx="400" cy="300" r="185" fill="#ffffff" stroke="#818cf8" stroke-width="6"/>
+    <circle cx="400" cy="300" r="135" fill="none" stroke="#4f46e5" stroke-width="4" stroke-dasharray="14 10"/>
+    <circle cx="400" cy="300" r="34" fill="#4f46e5"/>
+    <circle cx="400" cy="165" r="20" fill="#38bdf8"/><circle cx="517" cy="233" r="20" fill="#38bdf8"/>
+    <circle cx="517" cy="368" r="20" fill="#f97316"/><circle cx="400" cy="435" r="20" fill="#38bdf8"/>
+    <circle cx="283" cy="368" r="20" fill="#f97316"/><circle cx="283" cy="233" r="20" fill="#38bdf8"/>
+  
+</svg>

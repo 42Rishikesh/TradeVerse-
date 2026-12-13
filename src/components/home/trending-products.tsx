@@ -4,9 +4,14 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { MOCK_PRODUCTS } from "@/lib/mock-data";
 import { TrendingUp, Eye, Star, ArrowRight } from "lucide-react";
+import { formatConvertedPrice } from "@/lib/utils";
+import { usePreferencesStore } from "@/lib/store/preferences-store";
+import { TRANSLATIONS } from "@/lib/i18n";
 
 export function TrendingProducts() {
   const trending = MOCK_PRODUCTS.filter((p) => p.isTrending);
+  const { language, currency } = usePreferencesStore();
+  const s = (TRANSLATIONS[language] ?? TRANSLATIONS.en).sections;
 
   return (
     <section className="py-20 bg-muted/30">
@@ -19,7 +24,7 @@ export function TrendingProducts() {
               viewport={{ once: true }}
               className="text-sm font-semibold text-orange-500 uppercase tracking-wider flex items-center gap-1.5"
             >
-              <TrendingUp className="h-4 w-4" /> Hot Right Now
+              <TrendingUp className="h-4 w-4" /> {s.hotRightNow}
             </motion.span>
             <motion.h2
               initial={{ opacity: 0, y: 10 }}
@@ -28,11 +33,11 @@ export function TrendingProducts() {
               transition={{ delay: 0.1 }}
               className="text-3xl md:text-4xl font-bold text-foreground mt-2"
             >
-              Trending Products
+              {s.trendingProducts}
             </motion.h2>
           </div>
           <Link href="/products?sort=popular" className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-primary">
-            View All <ArrowRight className="h-4 w-4" />
+            {s.viewAll} <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
@@ -75,7 +80,7 @@ export function TrendingProducts() {
                   </h3>
                   <div className="flex items-center justify-between mt-2">
                     <span className="text-sm font-bold text-foreground">
-                      ${product.priceMin} - ${product.priceMax}
+                      {formatConvertedPrice(product.priceMin, currency)} - {formatConvertedPrice(product.priceMax, currency)}
                     </span>
                     <span className="flex items-center gap-0.5 text-xs">
                       <Star className="h-3 w-3 text-amber-400 fill-amber-400" />

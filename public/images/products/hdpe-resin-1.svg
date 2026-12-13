@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfeff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdba74" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  
+    <ellipse cx="400" cy="500" rx="210" ry="26" fill="#64748b" opacity="0.22"/>
+    <path d="M235 160 L565 160 L595 455 Q595 480 565 480 L235 480 Q205 480 205 455 Z" fill="#fff" stroke="#0284c7" stroke-width="6"/>
+    <rect x="275" y="135" width="250" height="32" rx="10" fill="#0369a1"/>
+    <rect x="260" y="230" width="280" height="175" rx="16" fill="#0284c7"/>
+    <text x="400" y="295" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#fff" text-anchor="middle">VIRGIN HDPE</text>
+    <text x="400" y="335" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#e0f2fe" text-anchor="middle">FOOD-GRADE BLOW MOLDING</text>
+    <rect x="330" y="355" width="140" height="30" rx="8" fill="#fff"/>
+    <text x="400" y="376" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#0369a1" text-anchor="middle">NET WT: 25 KG</text>
+  
+</svg>

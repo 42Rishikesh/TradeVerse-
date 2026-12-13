@@ -136,10 +136,13 @@ export function VerifiedSuppliers() {
                       >
                         View Profile
                       </Link>
-                      <button className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-orange-50 text-orange-600 text-xs font-semibold hover:bg-orange-100 transition-colors">
+                      <Link
+                        href={`/suppliers/${company.slug}#inquiry`}
+                        className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-orange-50 text-orange-600 text-xs font-semibold hover:bg-orange-100 transition-colors"
+                      >
                         <MessageSquare className="h-3.5 w-3.5" />
                         Chat
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 </div>

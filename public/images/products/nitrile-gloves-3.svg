@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdba74" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  
+    <rect x="145" y="130" width="510" height="340" rx="22" fill="#fff" stroke="#60a5fa" stroke-width="4"/>
+    <rect x="180" y="170" width="180" height="260" rx="14" fill="#1d4ed8"/>
+    <text x="270" y="285" font-family="Arial,sans-serif" font-size="28" font-weight="bold" fill="#fff" text-anchor="middle">AQL 1.5</text>
+    <text x="270" y="320" font-family="Arial,sans-serif" font-size="15" fill="#bfdbfe" text-anchor="middle">4.5g Medical Grade</text>
+    <text x="395" y="220" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#0f172a">Clinical QA Specifications</text>
+    <text x="395" y="268" font-family="Arial,sans-serif" font-size="17" fill="#334155">• Latex & Powder Free</text>
+    <text x="395" y="304" font-family="Arial,sans-serif" font-size="17" fill="#334155">• Sizes: XS, S, M, L, XL</text>
+    <text x="395" y="340" font-family="Arial,sans-serif" font-size="17" fill="#334155">• Tensile: ≥ 18 MPa</text>
+    <text x="395" y="376" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#16a34a">• ISO 13485 & UKCA</text>
+  
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdf2f8" />
+      <stop offset="100%" stop-color="#fff1f2" />
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdba74" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  
+    <rect x="145" y="130" width="510" height="340" rx="22" fill="#fff" stroke="#f472b6" stroke-width="4"/>
+    <rect x="180" y="170" width="185" height="260" rx="14" fill="#9d174d"/>
+    <text x="272" y="285" font-family="Arial,sans-serif" font-size="26" font-weight="bold" fill="#fff" text-anchor="middle">80,000+</text>
+    <text x="272" y="318" font-family="Arial,sans-serif" font-size="15" fill="#fbcfe8" text-anchor="middle">Martindale Cycles</text>
+    <text x="395" y="220" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#0f172a">Contract Textile QA</text>
+    <text x="395" y="268" font-family="Arial,sans-serif" font-size="17" fill="#334155">• Flame Rating: EN 1021 / BS 5852</text>
+    <text x="395" y="304" font-family="Arial,sans-serif" font-size="17" fill="#334155">• Roll Width: 145 cm</text>
+    <text x="395" y="340" font-family="Arial,sans-serif" font-size="17" fill="#334155">• Color Fastness: Grade 5</text>
+    <text x="395" y="376" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#16a34a">• OEKO-TEX Standard 100</text>
+  
+</svg>

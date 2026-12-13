@@ -86,6 +86,16 @@ describe("loginSchema", () => {
     expect(result.success).toBe(false);
   });
 
+  it("validates correct login with mobile number", () => {
+    const result = loginSchema.safeParse({ phone: "+91 90004 00701", password: "pass" });
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects invalid mobile number", () => {
+    const result = loginSchema.safeParse({ phone: "123", password: "pass" });
+    expect(result.success).toBe(false);
+  });
+
   it("rejects empty password", () => {
     const result = loginSchema.safeParse({ email: "user@test.com", password: "" });
     expect(result.success).toBe(false);

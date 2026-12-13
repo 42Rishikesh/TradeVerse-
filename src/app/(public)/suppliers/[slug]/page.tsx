@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, use } from "react";
 import Link from "next/link";
-import { use } from "react";
-import { motion } from "motion/react";
 import { MOCK_COMPANIES, MOCK_PRODUCTS, MOCK_REVIEWS } from "@/lib/mock-data";
+import { CATEGORIES } from "@/lib/constants";
 import {
   Home, ChevronRight, Star, ShieldCheck, Award, MapPin, Clock,
-  Users, MessageSquare, Package, Globe, Send, Eye, Phone,
+  Users, MessageSquare, Globe, Send, CheckCircle2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +16,7 @@ export default function SupplierProfilePage({ params }: { params: Promise<{ slug
   const companyProducts = MOCK_PRODUCTS.filter((p) => p.company.id === company.id || p.company.slug === company.slug).slice(0, 6);
   const fallbackProducts = companyProducts.length > 0 ? companyProducts : MOCK_PRODUCTS.slice(0, 4);
   const [activeTab, setActiveTab] = useState("overview");
+  const [inquirySubmitted, setInquirySubmitted] = useState(false);
 
   const tabs = [
     { id: "overview", label: "Overview" },
@@ -61,12 +61,12 @@ export default function SupplierProfilePage({ params }: { params: Promise<{ slug
               </div>
             </div>
             <div className="flex gap-2">
-              <button className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2">
+              <a href="#inquiry" className="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2">
                 <Send className="h-4 w-4" /> Send Inquiry
-              </button>
-              <button className="bg-white/10 hover:bg-white/20 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2 border border-white/20">
+              </a>
+              <Link href="/messages" className="bg-white/10 hover:bg-white/20 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2 border border-white/20">
                 <MessageSquare className="h-4 w-4" /> Chat
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -140,7 +140,17 @@ export default function SupplierProfilePage({ params }: { params: Promise<{ slug
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {fallbackProducts.map((product) => (
                       <Link key={product.id} href={`/products/${product.slug}`} className="group bg-white rounded-xl border border-border overflow-hidden hover:shadow-md hover:border-primary/20 transition-all">
-                        <div className="aspect-[4/3] bg-gradient-to-br from-blue-50 to-orange-50 flex items-center justify-center text-3xl opacity-20">📦</div>
+                        <div className="aspect-[4/3] bg-gradient-to-br from-blue-50 to-orange-50 flex items-center justify-center overflow-hidden">
+                          {product.images[0] ? (
+                            <img
+                              src={product.images[0]}
+                              alt={product.title}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
+                          ) : (
+                            <span className="text-3xl opacity-20">📦</span>
+                          )}
+                        </div>
                         <div className="p-4">
                           <h4 className="text-sm font-semibold text-foreground line-clamp-2 group-hover:text-primary transition-colors">{product.title}</h4>
                           <p className="text-sm font-bold text-foreground mt-2">${product.priceMin} - ${product.priceMax}</p>
@@ -196,26 +206,68 @@ export default function SupplierProfilePage({ params }: { params: Promise<{ slug
 
           {/* Sidebar */}
           <div className="space-y-5">
-            <div className="bg-white rounded-2xl border border-border p-6">
+            <div id="inquiry" className="bg-white rounded-2xl border border-border p-6">
               <h3 className="font-semibold text-foreground mb-4">Send Inquiry</h3>
-              <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
-                <input type="text" placeholder="Your name" className="w-full px-3 py-2.5 border border-border rounded-xl text-sm outline-none focus:border-primary" />
-                <input type="email" placeholder="Your email" className="w-full px-3 py-2.5 border border-border rounded-xl text-sm outline-none focus:border-primary" />
-                <textarea rows={4} placeholder="Describe what you need..." className="w-full px-3 py-2.5 border border-border rounded-xl text-sm outline-none focus:border-primary resize-none" />
-                <button type="submit" className="w-full py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-semibold text-sm transition-colors flex items-center justify-center gap-2">
-                  <Send className="h-4 w-4" /> Send Inquiry
-                </button>
-              </form>
+              {inquirySubmitted ? (
+                <div className="text-center py-6 space-y-2">
+                  <CheckCircle2 className="h-9 w-9 text-green-600 mx-auto" />
+                  <p className="text-sm font-semibold text-foreground">Inquiry Sent Successfully</p>
+                  <p className="text-xs text-muted-foreground">
+                    {company.name} typically responds {company.responseTime?.toLowerCase() || "shortly"}.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setInquirySubmitted(false)}
+                    className="mt-2 text-xs font-semibold text-primary hover:underline"
+                  >
+                    Send Another Inquiry
+                  </button>
+                </div>
+              ) : (
+                <form
+                  className="space-y-3"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    setInquirySubmitted(true);
+                  }}
+                >
+                  <input required type="text" placeholder="Your name" className="w-full px-3 py-2.5 border border-border rounded-xl text-sm outline-none focus:border-primary" />
+                  <input required type="email" placeholder="Your email" className="w-full px-3 py-2.5 border border-border rounded-xl text-sm outline-none focus:border-primary" />
+                  <textarea required rows={4} placeholder="Describe quantity, specs, and target delivery port..." className="w-full px-3 py-2.5 border border-border rounded-xl text-sm outline-none focus:border-primary resize-none" />
+                  <button type="submit" className="w-full py-3 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                    <Send className="h-4 w-4" /> Send Inquiry
+                  </button>
+                </form>
+              )}
             </div>
 
             <div className="bg-white rounded-2xl border border-border p-6">
               <h3 className="font-semibold text-foreground mb-4">Company Info</h3>
               <div className="space-y-3 text-sm">
-                <div className="flex items-center justify-between"><span className="text-muted-foreground">Country</span><span className="font-medium">{company.countryFlag} {company.country}</span></div>
-                <div className="flex items-center justify-between"><span className="text-muted-foreground">City</span><span className="font-medium">{company.city}</span></div>
+                <div className="flex items-center justify-between"><span className="text-muted-foreground">Location</span><span className="font-medium">{company.countryFlag} {company.city}, {company.country}</span></div>
+                {company.businessType && (
+                  <div className="flex items-center justify-between"><span className="text-muted-foreground">Business Type</span><span className="font-medium">{company.businessType}</span></div>
+                )}
+                {company.categories && company.categories.length > 0 && (
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="text-muted-foreground shrink-0">Industries</span>
+                    <span className="font-medium text-right">
+                      {company.categories.map((slug) => CATEGORIES.find((c) => c.slug === slug)?.name || slug).join(", ")}
+                    </span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between"><span className="text-muted-foreground">Employees</span><span className="font-medium">{company.employeeCount}</span></div>
                 <div className="flex items-center justify-between"><span className="text-muted-foreground">Revenue</span><span className="font-medium">{company.annualRevenue || "$10M-$50M"}</span></div>
+                {company.incoterms && company.incoterms.length > 0 && (
+                  <div className="flex items-center justify-between"><span className="text-muted-foreground">Incoterms</span><span className="font-medium">{company.incoterms.join(", ")}</span></div>
+                )}
                 <div className="flex items-center justify-between"><span className="text-muted-foreground">Response Rate</span><span className="font-medium text-green-600">{company.responseRate}%</span></div>
+                {company.website && (
+                  <div className="flex items-center justify-between pt-2 border-t border-border">
+                    <span className="text-muted-foreground flex items-center gap-1"><Globe className="h-3.5 w-3.5" /> Website</span>
+                    <span className="font-medium text-primary truncate max-w-[160px]">{company.website.replace(/^https?:\/\//, "")}</span>
+                  </div>
+                )}
               </div>
             </div>
           </div>

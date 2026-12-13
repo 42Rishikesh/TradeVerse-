@@ -6,18 +6,34 @@ import { z } from "zod";
 
 export const registerSchema = z.object({
   email: z.string().email("Invalid email address"),
+  phone: z
+    .string()
+    .regex(/^\+?[0-9\s\-()]{7,20}$/, "Invalid mobile number")
+    .optional()
+    .or(z.literal("")),
   password: z.string().min(8, "Password must be at least 8 characters"),
   firstName: z.string().min(1, "First name is required"),
   lastName: z.string().min(1, "Last name is required"),
   role: z.enum(["buyer", "supplier"]),
   company: z.string().optional(),
   country: z.string().optional(),
+  emailVerificationToken: z.string().optional(),
+  phoneVerificationToken: z.string().optional(),
 });
 
-export const loginSchema = z.object({
-  email: z.string().email("Invalid email address"),
-  password: z.string().min(1, "Password is required"),
-});
+export const loginSchema = z
+  .object({
+    email: z.string().email("Invalid email address").optional(),
+    phone: z
+      .string()
+      .regex(/^\+?[0-9\s\-()]{7,20}$/, "Invalid mobile number")
+      .optional(),
+    password: z.string().min(1, "Password is required"),
+  })
+  .refine((data) => Boolean(data.email || data.phone), {
+    message: "Email or mobile number is required",
+    path: ["email"],
+  });
 
 export const createProductSchema = z.object({
   title: z.string().min(3, "Title must be at least 3 characters"),

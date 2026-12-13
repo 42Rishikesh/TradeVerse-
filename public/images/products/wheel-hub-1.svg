@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdba74" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  
+    <ellipse cx="400" cy="495" rx="185" ry="22" fill="#64748b" opacity="0.25"/>
+    <circle cx="400" cy="295" r="175" fill="url(#steel)" stroke="#1e293b" stroke-width="7"/>
+    <circle cx="400" cy="295" r="138" fill="#e2e8f0" stroke="#475569" stroke-width="4"/>
+    <circle cx="400" cy="295" r="68" fill="#334155" stroke="#0f172a" stroke-width="5"/>
+    <circle cx="400" cy="295" r="40" fill="#94a3b8"/>
+    <circle cx="400" cy="195" r="12" fill="#0f172a"/>
+    <circle cx="495" cy="264" r="12" fill="#0f172a"/>
+    <circle cx="458" cy="376" r="12" fill="#0f172a"/>
+    <circle cx="342" cy="376" r="12" fill="#0f172a"/>
+    <circle cx="305" cy="264" r="12" fill="#0f172a"/>
+    <text x="400" y="542" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#1e293b" text-anchor="middle">6061-T6 Forged Aluminum Hub</text>
+  
+</svg>

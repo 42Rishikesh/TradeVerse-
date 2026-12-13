@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import { Heart, MessageSquare, Star, ShieldCheck, Award, MapPin } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Heart, MessageSquare, Star, ShieldCheck, MapPin } from "lucide-react";
+import { cn, formatConvertedPrice } from "@/lib/utils";
 import type { Product } from "@/lib/types";
-import { useState } from "react";
+import { usePreferencesStore } from "@/lib/store/preferences-store";
+import { useWishlistStore } from "@/lib/store/wishlist-store";
 
 interface ProductCardProps {
   product: Product;
@@ -14,7 +15,20 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, index = 0, view = "grid" }: ProductCardProps) {
-  const [isFavorited, setIsFavorited] = useState(false);
+  const currency = usePreferencesStore((s) => s.currency);
+  const { items: wishlistItems, toggleItem } = useWishlistStore();
+  const isFavorited = wishlistItems.some((item) => item.id === product.id);
+  const handleToggleFavorite = () =>
+    toggleItem({
+      id: product.id,
+      slug: product.slug,
+      title: product.title,
+      priceMin: product.priceMin,
+      priceMax: product.priceMax,
+      moqUnit: product.moqUnit,
+      image: product.images?.[0],
+      companyName: product.company.name,
+    });
 
   if (view === "list") {
     return (
@@ -40,7 +54,8 @@ export function ProductCard({ product, index = 0, view = "grid" }: ProductCardPr
               <span className="absolute top-2 left-2 bg-orange-500 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full">🔥 Trending</span>
             )}
             <button
-              onClick={() => setIsFavorited(!isFavorited)}
+              onClick={handleToggleFavorite}
+              aria-label={isFavorited ? "Remove from wishlist" : "Add to wishlist"}
               className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center hover:bg-white transition-all shadow-sm"
             >
               <Heart className={cn("h-4 w-4 transition-colors", isFavorited ? "text-red-500 fill-red-500" : "text-gray-400")} />
@@ -55,7 +70,7 @@ export function ProductCard({ product, index = 0, view = "grid" }: ProductCardPr
                 </h3>
               </div>
               <div className="text-right shrink-0">
-                <div className="text-lg font-bold text-foreground">${product.priceMin} - ${product.priceMax}</div>
+                <div className="text-lg font-bold text-foreground">{formatConvertedPrice(product.priceMin, currency)} - {formatConvertedPrice(product.priceMax, currency)}</div>
                 <div className="text-xs text-muted-foreground">/ {product.moqUnit}</div>
               </div>
             </div>
@@ -119,7 +134,8 @@ export function ProductCard({ product, index = 0, view = "grid" }: ProductCardPr
             {product.company.isVerified && <span className="bg-blue-600 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1"><ShieldCheck className="h-3 w-3" /> Verified</span>}
           </div>
           <button
-            onClick={() => setIsFavorited(!isFavorited)}
+            onClick={handleToggleFavorite}
+            aria-label={isFavorited ? "Remove from wishlist" : "Add to wishlist"}
             className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center hover:bg-white hover:scale-110 transition-all shadow-sm"
           >
             <Heart className={cn("h-4 w-4 transition-colors", isFavorited ? "text-red-500 fill-red-500" : "text-gray-400")} />
@@ -132,8 +148,8 @@ export function ProductCard({ product, index = 0, view = "grid" }: ProductCardPr
             <Link href={`/products/${product.slug}`}>{product.title}</Link>
           </h3>
           <div className="mt-2.5">
-            <span className="text-lg font-bold text-foreground">${product.priceMin.toLocaleString("en-US")}</span>
-            <span className="text-sm text-muted-foreground"> - ${product.priceMax.toLocaleString("en-US")}</span>
+            <span className="text-lg font-bold text-foreground">{formatConvertedPrice(product.priceMin, currency)}</span>
+            <span className="text-sm text-muted-foreground"> - {formatConvertedPrice(product.priceMax, currency)}</span>
             <span className="text-xs text-muted-foreground ml-1">/ {product.moqUnit}</span>
           </div>
           <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">

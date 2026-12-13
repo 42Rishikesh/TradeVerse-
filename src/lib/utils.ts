@@ -5,6 +5,25 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+export const CURRENCY_RATES: Record<string, { symbol: string; rate: number }> = {
+  USD: { symbol: "$", rate: 1 },
+  EUR: { symbol: "€", rate: 0.92 },
+  GBP: { symbol: "£", rate: 0.79 },
+  INR: { symbol: "₹", rate: 84 },
+  AED: { symbol: "د.إ", rate: 3.67 },
+};
+
+export function formatConvertedPrice(usdAmount: number, currency: string = "USD"): string {
+  const entry = CURRENCY_RATES[currency] ?? CURRENCY_RATES.USD;
+  const converted = usdAmount * entry.rate;
+  const hasDecimals = converted < 100 && !Number.isInteger(converted);
+  const formatted = converted.toLocaleString("en-US", {
+    minimumFractionDigits: hasDecimals ? 1 : 0,
+    maximumFractionDigits: hasDecimals ? 2 : 0,
+  });
+  return `${entry.symbol}${formatted}`;
+}
+
 export function formatCurrency(
   amount: number,
   currency: string = "USD",

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef2ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdba74" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  
+    <ellipse cx="410" cy="475" rx="220" ry="26" fill="#64748b" opacity="0.25"/>
+    <rect x="150" y="270" width="90" height="46" rx="6" fill="url(#steel)" stroke="#334155" stroke-width="4"/>
+    <rect x="240" y="195" width="330" height="205" rx="26" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="6"/>
+    <rect x="275" y="220" width="215" height="18" rx="6" fill="#3b82f6"/>
+    <rect x="275" y="255" width="215" height="18" rx="6" fill="#3b82f6"/>
+    <rect x="275" y="290" width="215" height="18" rx="6" fill="#3b82f6"/>
+    <rect x="275" y="325" width="215" height="18" rx="6" fill="#3b82f6"/>
+    <rect x="275" y="360" width="215" height="18" rx="6" fill="#3b82f6"/>
+    <rect x="520" y="195" width="95" height="205" rx="22" fill="#1e40af" stroke="#1e3a8a" stroke-width="6"/>
+    <rect x="330" y="135" width="110" height="62" rx="10" fill="#1e3a8a" stroke="#0f172a" stroke-width="4"/>
+    <rect x="285" y="400" width="240" height="34" rx="6" fill="#1e293b"/>
+    <text x="385" y="173" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#93c5fd" text-anchor="middle">15kW IE3</text>
+  
+</svg>

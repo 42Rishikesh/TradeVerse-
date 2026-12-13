@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdba74" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  
+    <rect x="140" y="130" width="520" height="340" rx="20" fill="#fff" stroke="#93c5fd" stroke-width="4"/>
+    <rect x="180" y="170" width="210" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+    <rect x="250" y="210" width="70" height="170" rx="10" fill="url(#steel)" stroke="#334155" stroke-width="4"/>
+    <rect x="220" y="275" width="130" height="45" fill="#3b82f6" opacity="0.25"/>
+    <rect x="425" y="185" width="200" height="54" rx="10" fill="#1e3a8a"/>
+    <text x="525" y="218" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">SS316L BODY</text>
+    <text x="425" y="280" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Pressure Rating: PN40</text>
+    <text x="425" y="318" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Temp: -29°C to 425°C</text>
+    <text x="425" y="356" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Standard: API 600 / ISO</text>
+    <text x="425" y="394" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#16a34a">Hydrostatic Tested ✓</text>
+  
+</svg>

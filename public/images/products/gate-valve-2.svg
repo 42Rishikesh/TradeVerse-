@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdba74" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  
+    <circle cx="400" cy="300" r="185" fill="url(#steel)" stroke="#334155" stroke-width="7"/>
+    <circle cx="400" cy="300" r="105" fill="#1e293b" stroke="#475569" stroke-width="6"/>
+    <circle cx="400" cy="300" r="78" fill="#0f172a"/>
+    <circle cx="400" cy="145" r="14" fill="#334155"/>
+    <circle cx="510" cy="190" r="14" fill="#334155"/>
+    <circle cx="555" cy="300" r="14" fill="#334155"/>
+    <circle cx="510" cy="410" r="14" fill="#334155"/>
+    <circle cx="400" cy="455" r="14" fill="#334155"/>
+    <circle cx="290" cy="410" r="14" fill="#334155"/>
+    <circle cx="245" cy="300" r="14" fill="#334155"/>
+    <circle cx="290" cy="190" r="14" fill="#334155"/>
+    <text x="400" y="540" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#1e293b" text-anchor="middle">ANSI / EN1092 Flanged Bore</text>
+  
+</svg>

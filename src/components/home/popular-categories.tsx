@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { CATEGORIES } from "@/lib/constants";
+import { usePreferencesStore } from "@/lib/store/preferences-store";
+import { TRANSLATIONS } from "@/lib/i18n";
 import {
   Cpu, Cog, Shirt, FlaskConical, Wheat, Car,
   Building2, HeartPulse, Package, Zap, Home, Dumbbell,
@@ -15,6 +17,9 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 export function PopularCategories() {
+  const language = usePreferencesStore((s) => s.language);
+  const s = (TRANSLATIONS[language] ?? TRANSLATIONS.en).sections;
+
   return (
     <section className="py-20 bg-white">
       <div className="container-wide">
@@ -27,7 +32,7 @@ export function PopularCategories() {
               viewport={{ once: true }}
               className="text-sm font-semibold text-orange-500 uppercase tracking-wider"
             >
-              Browse by Industry
+              {s.browseByIndustry}
             </motion.span>
             <motion.h2
               initial={{ opacity: 0, y: 10 }}
@@ -36,14 +41,14 @@ export function PopularCategories() {
               transition={{ delay: 0.1 }}
               className="text-3xl md:text-4xl font-bold text-foreground mt-2"
             >
-              Popular Categories
+              {s.popularCategories}
             </motion.h2>
           </div>
           <Link
             href="/categories"
             className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-primary hover:text-brand-700 transition-colors"
           >
-            View All Categories
+            {s.viewAllCategories}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

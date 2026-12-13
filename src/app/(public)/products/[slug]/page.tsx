@@ -9,15 +9,19 @@ import {
   Home, Star, ShieldCheck, Award, Heart, Share2, MessageSquare,
   MapPin, Clock, Package, Users, ChevronRight, Send, Eye,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, formatConvertedPrice } from "@/lib/utils";
+import { usePreferencesStore } from "@/lib/store/preferences-store";
+import { useWishlistStore } from "@/lib/store/wishlist-store";
 
 export default function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const product = MOCK_PRODUCTS.find((p) => p.slug === slug) || MOCK_PRODUCTS[0];
+  const currency = usePreferencesStore((s) => s.currency);
+  const { items: wishlistItems, toggleItem } = useWishlistStore();
+  const isFavorited = wishlistItems.some((item) => item.id === product.id);
   const [activeTab, setActiveTab] = useState("description");
   const [quantity, setQuantity] = useState(product.moq);
   const [selectedImage, setSelectedImage] = useState(0);
-  const [isFavorited, setIsFavorited] = useState(false);
 
   const tabs = [
     { id: "description", label: "Description" },
@@ -68,7 +72,23 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                   {product.company.isVerified && <span className="bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-1"><ShieldCheck className="h-3.5 w-3.5" /> Verified Supplier</span>}
                 </div>
                 <div className="absolute top-4 right-4 flex gap-2">
-                  <button onClick={() => setIsFavorited(!isFavorited)} className="w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center hover:bg-white shadow-sm transition-all">
+                  <button
+                    type="button"
+                    aria-label={isFavorited ? "Remove from wishlist" : "Add to wishlist"}
+                    onClick={() =>
+                      toggleItem({
+                        id: product.id,
+                        slug: product.slug,
+                        title: product.title,
+                        priceMin: product.priceMin,
+                        priceMax: product.priceMax,
+                        moqUnit: product.moqUnit,
+                        image: product.images?.[0],
+                        companyName: product.company.name,
+                      })
+                    }
+                    className="w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center hover:bg-white shadow-sm transition-all"
+                  >
                     <Heart className={cn("h-5 w-5", isFavorited ? "text-red-500 fill-red-500" : "text-gray-400")} />
                   </button>
                   <button className="w-10 h-10 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center hover:bg-white shadow-sm transition-all">
@@ -203,7 +223,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ slug: 
                 <div className="flex justify-between">
                   <span className="text-sm text-muted-foreground">Price Range</span>
                   <span className="text-lg font-bold text-foreground">
-                    ${product.priceMin.toLocaleString("en-US")} - ${product.priceMax.toLocaleString("en-US")} <span className="text-sm font-normal text-muted-foreground">/ {product.moqUnit}</span>
+                    {formatConvertedPrice(product.priceMin, currency)} - {formatConvertedPrice(product.priceMax, currency)} <span className="text-sm font-normal text-muted-foreground">/ {product.moqUnit}</span>
                   </span>
                 </div>
                 <div className="flex justify-between">

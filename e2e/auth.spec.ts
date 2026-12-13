@@ -39,8 +39,8 @@ test.describe("Authentication Flow", () => {
     await expect(page.locator("[class*='red'], [class*='error']").first()).toBeVisible({ timeout: 5000 });
   });
 
-  test("forgot password page loads", async ({ page }) => {
+  test("forgot password page loads with OTP verification step", async ({ page }) => {
     await page.goto("/forgot-password");
-    await expect(page.getByRole("button", { name: /Send Reset Link/i })).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole("button", { name: /Send OTP/i })).toBeVisible({ timeout: 10000 });
   });
 });

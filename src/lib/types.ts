@@ -34,11 +34,15 @@ export interface Company {
   bannerUrl?: string;
   description: string;
   country: string;
+  countryCode?: string;
   countryFlag: string;
   city?: string;
   yearEstablished: number;
   employeeCount: string;
   annualRevenue?: string;
+  businessType?: string;
+  categories?: string[];
+  incoterms?: string[];
   mainMarkets: string[];
   certifications: string[];
   website?: string;

@@ -4,22 +4,27 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { MOCK_BLOGS } from "@/lib/mock-data";
 import { ArrowRight, Clock, User } from "lucide-react";
+import { usePreferencesStore } from "@/lib/store/preferences-store";
+import { TRANSLATIONS } from "@/lib/i18n";
 
 export function BlogPreview() {
+  const language = usePreferencesStore((s) => s.language);
+  const s = (TRANSLATIONS[language] ?? TRANSLATIONS.en).sections;
+
   return (
     <section className="py-20 bg-muted/30">
       <div className="container-wide">
         <div className="flex items-end justify-between mb-12">
           <div>
             <motion.span initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-sm font-semibold text-blue-600 uppercase tracking-wider">
-              Insights & Guides
+              {s.insightsAndGuides}
             </motion.span>
             <motion.h2 initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="text-3xl md:text-4xl font-bold text-foreground mt-2">
-              Latest from Our Blog
+              {s.latestFromBlog}
             </motion.h2>
           </div>
           <Link href="/blog" className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-primary">
-            All Articles <ArrowRight className="h-4 w-4" />
+            {s.allArticles} <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 

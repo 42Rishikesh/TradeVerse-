@@ -8,6 +8,7 @@ import { persist } from "zustand/middleware";
 interface AuthUser {
   id: string;
   email: string;
+  phone?: string | null;
   firstName: string;
   lastName: string;
   role: string;
@@ -25,10 +26,15 @@ interface AuthState {
   setAuth: (user: AuthUser, token: string) => void;
   logout: () => Promise<void>;
   fetchUser: () => Promise<void>;
-  login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
+  login: (
+    identifier: string,
+    password: string,
+    method?: "email" | "phone"
+  ) => Promise<{ success: boolean; error?: string }>;
   register: (data: {
-    email: string; password: string; firstName: string; lastName: string;
+    email: string; phone?: string; password: string; firstName: string; lastName: string;
     role: "buyer" | "supplier"; company?: string; country?: string;
+    emailVerificationToken?: string; phoneVerificationToken?: string;
   }) => Promise<{ success: boolean; error?: string }>;
 }
 
@@ -64,12 +70,16 @@ export const useAuthStore = create<AuthState>()(
         }
       },
 
-      login: async (email, password) => {
+      login: async (identifier, password, method = "email") => {
         try {
+          const payload =
+            method === "phone"
+              ? { phone: identifier, password }
+              : { email: identifier, password };
           const res = await fetch("/api/auth/login", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, password }),
+            body: JSON.stringify(payload),
           });
           const data = await res.json();
           if (res.ok) {

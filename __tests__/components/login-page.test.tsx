@@ -61,10 +61,25 @@ describe("LoginPage", () => {
     expect(link.closest("a")).toHaveAttribute("href", "/register");
   });
 
-  it("renders social login buttons", () => {
+  it("renders social login buttons (Google, Apple, Facebook, LinkedIn) without Microsoft", () => {
     render(<LoginPage />);
     expect(screen.getByText("Google")).toBeInTheDocument();
-    expect(screen.getByText("Microsoft")).toBeInTheDocument();
+    expect(screen.getByText("Apple")).toBeInTheDocument();
+    expect(screen.getByText("Facebook")).toBeInTheDocument();
+    expect(screen.getByText("LinkedIn")).toBeInTheDocument();
+    expect(screen.queryByText("Microsoft")).not.toBeInTheDocument();
+  });
+
+  it("allows switching between Email and Mobile No. login inputs", () => {
+    render(<LoginPage />);
+    fireEvent.click(screen.getByRole("tab", { name: /Mobile No\./i }));
+    const mobileInput = screen.getByPlaceholderText("+91 90004 00701");
+    expect(mobileInput).toBeInTheDocument();
+    fireEvent.change(mobileInput, { target: { value: "+91 90004 00701" } });
+    expect(mobileInput).toHaveValue("+91 90004 00701");
+
+    fireEvent.click(screen.getByRole("tab", { name: /^Email$/i }));
+    expect(screen.getByPlaceholderText("you@company.com")).toBeInTheDocument();
   });
 
   it("allows typing in email input", () => {

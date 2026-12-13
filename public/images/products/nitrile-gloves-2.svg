@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f9ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdba74" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  
+    <rect x="295" y="280" width="150" height="190" rx="28" fill="#3b82f6" stroke="#1d4ed8" stroke-width="5"/>
+    <rect x="295" y="185" width="26" height="110" rx="13" fill="#3b82f6" stroke="#1d4ed8" stroke-width="4"/>
+    <rect x="330" y="155" width="28" height="135" rx="14" fill="#3b82f6" stroke="#1d4ed8" stroke-width="4"/>
+    <rect x="368" y="145" width="28" height="145" rx="14" fill="#3b82f6" stroke="#1d4ed8" stroke-width="4"/>
+    <rect x="406" y="165" width="28" height="125" rx="14" fill="#3b82f6" stroke="#1d4ed8" stroke-width="4"/>
+    <rect x="442" y="255" width="68" height="28" rx="14" transform="rotate(-30 442 255)" fill="#3b82f6" stroke="#1d4ed8" stroke-width="4"/>
+    <text x="400" y="535" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Textured Fingertips • Cobalt Blue</text>
+  
+</svg>

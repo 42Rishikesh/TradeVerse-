@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="100%" stop-color="#fde68a" />
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdba74" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  
+    <rect x="170" y="185" width="460" height="230" rx="10" fill="#b45309" stroke="#78350f" stroke-width="6"/>
+    <rect x="170" y="210" width="460" height="22" fill="#f59e0b"/>
+    <rect x="170" y="254" width="460" height="22" fill="#fbbf24"/>
+    <rect x="170" y="298" width="460" height="22" fill="#f59e0b"/>
+    <rect x="170" y="342" width="460" height="22" fill="#fbbf24"/>
+    <rect x="170" y="386" width="460" height="22" fill="#f59e0b"/>
+    <text x="400" y="485" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#78350f" text-anchor="middle">13-Ply Void-Free Eucalyptus Core</text>
+  
+</svg>

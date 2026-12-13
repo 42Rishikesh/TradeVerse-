@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff7ed" />
+      <stop offset="100%" stop-color="#ffedd5" />
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdba74" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  
+    <rect x="150" y="130" width="500" height="340" rx="22" fill="#fff" stroke="#fb923c" stroke-width="4"/>
+    <circle cx="290" cy="300" r="95" fill="none" stroke="url(#copper)" stroke-width="26"/>
+    <circle cx="290" cy="300" r="48" fill="#1e293b"/>
+    <rect x="430" y="185" width="180" height="50" rx="10" fill="#1d4ed8"/>
+    <text x="520" y="216" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">100% COPPER</text>
+    <text x="430" y="275" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Output: 15 kW / 20 HP</text>
+    <text x="430" y="313" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Voltage: 380–415V 3-Ph</text>
+    <text x="430" y="351" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#0f172a">Frame: IEC 160L IP55</text>
+    <text x="430" y="389" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#16a34a">Efficiency: IE3 92.2%</text>
+  
+</svg>

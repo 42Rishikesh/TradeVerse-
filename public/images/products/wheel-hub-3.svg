@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff7ed" />
+      <stop offset="100%" stop-color="#ffedd5" />
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdba74" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  
+    <rect x="145" y="130" width="510" height="340" rx="22" fill="#fff" stroke="#fdba74" stroke-width="4"/>
+    <circle cx="275" cy="300" r="84" fill="#f1f5f9" stroke="#334155" stroke-width="8"/>
+    <text x="275" y="308" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#0f172a" text-anchor="middle">4,800 kg</text>
+    <text x="395" y="220" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#0f172a">Heavy-Duty Axle Specs</text>
+    <text x="395" y="268" font-family="Arial,sans-serif" font-size="17" fill="#334155">• Alloy: Forged 6061-T6</text>
+    <text x="395" y="304" font-family="Arial,sans-serif" font-size="17" fill="#334155">• Diameter: 22.5" x 8.25"</text>
+    <text x="395" y="340" font-family="Arial,sans-serif" font-size="17" fill="#334155">• Runout: ≤ 0.05 mm</text>
+    <text x="395" y="376" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#c2410c">• DOT / SAE J2530 Certified</text>
+  
+</svg>

@@ -13,11 +13,28 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
     }
 
-    const { email, password } = parsed.data;
+    const { email, phone, password } = parsed.data;
 
-    const user = db.select().from(users).where(eq(users.email, email)).get();
+    let user;
+    if (email) {
+      user = db.select().from(users).where(eq(users.email, email)).get();
+    } else if (phone) {
+      const normalizedInput = phone.replace(/[^\d+]/g, "");
+      const digitsOnly = phone.replace(/\D/g, "");
+      const allUsers = db.select().from(users).all();
+      user = allUsers.find((u) => {
+        if (!u.phone) return false;
+        const storedNorm = u.phone.replace(/[^\d+]/g, "");
+        const storedDigits = u.phone.replace(/\D/g, "");
+        return (
+          storedNorm === normalizedInput ||
+          (digitsOnly.length >= 10 && storedDigits.endsWith(digitsOnly.slice(-10)))
+        );
+      });
+    }
+
     if (!user) {
-      return NextResponse.json({ error: "Invalid email or password" }, { status: 401 });
+      return NextResponse.json({ error: "Invalid credentials or password" }, { status: 401 });
     }
 
     if (!user.isActive) {
@@ -25,14 +42,14 @@ export async function POST(req: NextRequest) {
     }
 
     if (!verifyPassword(password, user.passwordHash)) {
-      return NextResponse.json({ error: "Invalid email or password" }, { status: 401 });
+      return NextResponse.json({ error: "Invalid credentials or password" }, { status: 401 });
     }
 
     const token = await signToken({ userId: user.id, email: user.email, role: user.role });
 
     const response = NextResponse.json({
       user: {
-        id: user.id, email: user.email, firstName: user.firstName,
+        id: user.id, email: user.email, phone: user.phone, firstName: user.firstName,
         lastName: user.lastName, role: user.role, company: user.company,
         country: user.country, avatar: user.avatar,
       },

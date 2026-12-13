@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { users } from "@/lib/db/schema";
 import { registerSchema } from "@/lib/validations";
 import { hashPassword, signToken, generateId } from "@/lib/auth";
+import { verifyOtpProofToken } from "@/lib/otp";
 import { eq } from "drizzle-orm";
 
 export async function POST(req: NextRequest) {
@@ -13,7 +14,43 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
     }
 
-    const { email, password, firstName, lastName, role, company, country } = parsed.data;
+    const {
+      email,
+      phone,
+      password,
+      firstName,
+      lastName,
+      role,
+      company,
+      country,
+      emailVerificationToken,
+      phoneVerificationToken,
+    } = parsed.data;
+    const normalizedPhone = phone?.trim() ? phone.replace(/[^\d+]/g, "") : null;
+
+    if (emailVerificationToken) {
+      const ok = await verifyOtpProofToken({
+        token: emailVerificationToken,
+        target: email,
+        channel: "email",
+        purpose: "register",
+      });
+      if (!ok) {
+        return NextResponse.json({ error: "Email OTP verification is invalid or expired" }, { status: 400 });
+      }
+    }
+
+    if (phoneVerificationToken && normalizedPhone) {
+      const ok = await verifyOtpProofToken({
+        token: phoneVerificationToken,
+        target: normalizedPhone,
+        channel: "phone",
+        purpose: "register",
+      });
+      if (!ok) {
+        return NextResponse.json({ error: "Mobile OTP verification is invalid or expired" }, { status: 400 });
+      }
+    }
 
     // Check if user exists
     const existing = db.select().from(users).where(eq(users.email, email)).get();
@@ -25,14 +62,14 @@ export async function POST(req: NextRequest) {
     const passwordHash = hashPassword(password);
 
     db.insert(users).values({
-      id, email, passwordHash, firstName, lastName, role,
+      id, email, phone: normalizedPhone, passwordHash, firstName, lastName, role,
       company: company || null, country: country || null,
     }).run();
 
     const token = await signToken({ userId: id, email, role });
 
     const response = NextResponse.json({
-      user: { id, email, firstName, lastName, role, company, country },
+      user: { id, email, phone: normalizedPhone, firstName, lastName, role, company, country },
       token,
     }, { status: 201 });
 

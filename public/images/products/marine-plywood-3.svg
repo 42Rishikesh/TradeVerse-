@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fefce8" />
+      <stop offset="100%" stop-color="#fffbeb" />
+    </linearGradient>
+    <linearGradient id="steel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="50%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdba74" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  
+    <rect x="145" y="130" width="510" height="340" rx="22" fill="#fff" stroke="#f59e0b" stroke-width="4"/>
+    <rect x="180" y="170" width="185" height="260" rx="14" fill="#92400e"/>
+    <text x="272" y="285" font-family="Arial,sans-serif" font-size="28" font-weight="bold" fill="#fef3c7" text-anchor="middle">BS 1088</text>
+    <text x="272" y="320" font-family="Arial,sans-serif" font-size="16" fill="#fde68a" text-anchor="middle">FSC 100%</text>
+    <text x="395" y="220" font-family="Arial,sans-serif" font-size="20" font-weight="bold" fill="#0f172a">Construction Timber Specs</text>
+    <text x="395" y="268" font-family="Arial,sans-serif" font-size="17" fill="#334155">• Sheet: 1220 x 2440 mm</text>
+    <text x="395" y="304" font-family="Arial,sans-serif" font-size="17" fill="#334155">• Glue: WBP Phenolic Boil-Proof</text>
+    <text x="395" y="340" font-family="Arial,sans-serif" font-size="17" fill="#334155">• Density: 680 kg/m³</text>
+    <text x="395" y="376" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#15803d">• CARB P2 & FSC Certified</text>
+  
+</svg>
