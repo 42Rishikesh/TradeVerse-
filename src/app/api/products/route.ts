@@ -53,7 +53,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const authUser = await getAuthUser();
-    if (!authUser || authUser.role !== "supplier") {
+    if (!authUser || (authUser.role !== "supplier" && authUser.role !== "both" && authUser.role !== "admin")) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 

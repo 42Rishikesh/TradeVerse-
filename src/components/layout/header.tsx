@@ -111,8 +111,11 @@ export function Header() {
   };
 
   const dashboardPath = user?.role === "admin" ? "/admin" : user?.role === "supplier" ? "/supplier" : "/buyer";
-  const unreadAlerts = notifications.filter((n) => !n.isRead).length;
-  const unreadMessages = conversations.reduce((sum, c) => sum + c.unreadCount, 0);
+  const isFreshDualUser = user?.role === "both";
+  const effectiveNotifications = isFreshDualUser ? [] : notifications;
+  const effectiveConversations = isFreshDualUser ? [] : conversations;
+  const unreadAlerts = effectiveNotifications.filter((n) => !n.isRead).length;
+  const unreadMessages = effectiveConversations.reduce((sum, c) => sum + c.unreadCount, 0);
   const totalUnread = unreadAlerts + unreadMessages;
 
   useEffect(() => {
@@ -522,7 +525,10 @@ export function Header() {
 
                       {bellTab === "alerts" ? (
                         <div className="max-h-72 overflow-y-auto divide-y divide-border">
-                          {notifications.map((note) => (
+                          {effectiveNotifications.length === 0 ? (
+                            <p className="p-6 text-center text-xs text-muted-foreground">No alerts yet</p>
+                          ) : (
+                            effectiveNotifications.map((note) => (
                             <button
                               key={note.id}
                               type="button"
@@ -548,11 +554,15 @@ export function Header() {
                                 <p className="text-[10px] text-muted-foreground mt-1">{timeAgo(note.createdAt)}</p>
                               </div>
                             </button>
-                          ))}
+                            ))
+                          )}
                         </div>
                       ) : (
                         <div className="max-h-72 overflow-y-auto divide-y divide-border">
-                          {conversations.map((conv) => {
+                          {effectiveConversations.length === 0 ? (
+                            <p className="p-6 text-center text-xs text-muted-foreground">No messages yet</p>
+                          ) : (
+                            effectiveConversations.map((conv) => {
                             const peer = conv.participants.find((p) => p.userId !== "u1") ?? conv.participants[0];
                             return (
                               <Link
@@ -588,7 +598,8 @@ export function Header() {
                                 </div>
                               </Link>
                             );
-                          })}
+                          })
+                          )}
                         </div>
                       )}
 

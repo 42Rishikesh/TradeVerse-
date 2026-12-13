@@ -71,8 +71,11 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
   const defaultTab = isAdmin ? "dashboard" : isSupplier ? "analytics" : "overview";
   const activeTab = isMessages ? "messages" : searchParams.get("tab") || defaultTab;
 
-  const unreadAlerts = notifications.filter((n) => !n.isRead).length;
-  const unreadMessages = MOCK_CONVERSATIONS.reduce((sum, c) => sum + c.unreadCount, 0);
+  const isFreshDualUser = user?.role === "both";
+  const unreadAlerts = isFreshDualUser ? 0 : notifications.filter((n) => !n.isRead).length;
+  const unreadMessages = isFreshDualUser
+    ? 0
+    : MOCK_CONVERSATIONS.reduce((sum, c) => sum + c.unreadCount, 0);
 
   const displayName =
     isAuthenticated && user
@@ -81,8 +84,8 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
   const displayEmail = isAuthenticated && user ? user.email : "Sign in required";
 
   const availablePanels = [
-    { label: "Buyer Panel", href: "/buyer", active: !isAdmin && !isSupplier && !isMessages, roles: ["buyer", "admin"] },
-    { label: "Supplier Panel", href: "/supplier", active: isSupplier, roles: ["supplier", "admin"] },
+    { label: "Buyer Panel", href: "/buyer", active: !isAdmin && !isSupplier && !isMessages, roles: ["buyer", "both", "admin"] },
+    { label: "Supplier Panel", href: "/supplier", active: isSupplier, roles: ["supplier", "both", "admin"] },
     { label: "Admin Panel", href: "/admin", active: isAdmin, roles: ["admin"] },
   ].filter((p) => (user ? p.roles.includes(user.role) : false));
 
@@ -297,12 +300,16 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
                   )}
                 </div>
                 <div className="max-h-64 overflow-y-auto divide-y divide-border">
-                  {notifications.map((n) => (
-                    <div key={n.id} className={cn("p-3 text-xs", !n.isRead && "bg-blue-50/40")}>
-                      <p className="font-semibold text-foreground">{n.title}</p>
-                      <p className="text-muted-foreground mt-0.5 line-clamp-2">{n.message}</p>
-                    </div>
-                  ))}
+                  {(isFreshDualUser ? [] : notifications).length === 0 ? (
+                    <p className="p-4 text-center text-xs text-muted-foreground">No notifications yet</p>
+                  ) : (
+                    (isFreshDualUser ? [] : notifications).map((n) => (
+                      <div key={n.id} className={cn("p-3 text-xs", !n.isRead && "bg-blue-50/40")}>
+                        <p className="font-semibold text-foreground">{n.title}</p>
+                        <p className="text-muted-foreground mt-0.5 line-clamp-2">{n.message}</p>
+                      </div>
+                    ))
+                  )}
                 </div>
               </div>
             )}

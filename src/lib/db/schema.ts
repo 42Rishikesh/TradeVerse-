@@ -14,7 +14,7 @@ export const users = sqliteTable("users", {
   passwordHash: text("password_hash").notNull(),
   firstName: text("first_name").notNull(),
   lastName: text("last_name").notNull(),
-  role: text("role", { enum: ["buyer", "supplier", "admin", "moderator"] }).notNull().default("buyer"),
+  role: text("role", { enum: ["buyer", "supplier", "both", "admin", "moderator"] }).notNull().default("buyer"),
   company: text("company"),
   country: text("country"),
   avatar: text("avatar"),

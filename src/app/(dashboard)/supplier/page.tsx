@@ -130,12 +130,26 @@ function SupplierDashboardContent() {
 
   useEffect(() => {
     async function load() {
+      const isFreshUser = user?.role === "both";
+      if (isFreshUser) {
+        setProducts([]);
+        setOrders([]);
+        setLeads([]);
+        setReviewsState([]);
+        setStoreSettings({
+          companyName: "",
+          responseSla: "Not configured",
+          minOrderValue: "$0",
+          incoterms: [],
+          certifications: "",
+        });
+      }
       try {
         const [productsRes, ordersRes] = await Promise.all([
           fetch("/api/products?limit=25").then((r) => (r.ok ? r.json() : null)).catch(() => null),
           fetch("/api/orders").then((r) => (r.ok ? r.json() : null)).catch(() => null),
         ]);
-        if (productsRes?.products?.length > 0) {
+        if (!isFreshUser && productsRes?.products?.length > 0) {
           setProducts((prev) => {
             const seen = new Set(prev.map((x) => x.slug));
             const extra = productsRes.products
@@ -156,7 +170,7 @@ function SupplierDashboardContent() {
             return [...extra, ...prev];
           });
         }
-        if (ordersRes?.orders?.length > 0) {
+        if (ordersRes && Array.isArray(ordersRes.orders)) {
           setOrders(
             ordersRes.orders.map((o: Record<string, string | number>) => ({
               id: String(o.id),
@@ -180,7 +194,7 @@ function SupplierDashboardContent() {
       setLoading(false);
     }
     load();
-  }, []);
+  }, [user?.role]);
 
   const totalRevenue = orders.reduce((sum, o) => sum + o.totalAmount, 0);
   const totalInquiries = products.reduce((sum, p) => sum + p.inquiryCount, 0);
@@ -217,12 +231,20 @@ function SupplierDashboardContent() {
     { label: "Revenue", value: `$${totalRevenue.toLocaleString()}`, icon: DollarSign, color: "bg-purple-50 text-purple-600", tab: "analytics" },
   ];
 
-  const performanceMetrics = [
-    { label: "Response Rate", value: "98%", desc: storeSettings.responseSla },
-    { label: "Seller Rating", value: "4.9", desc: `Based on ${reviewsState.length} verified reviews` },
-    { label: "Profile Views", value: "3,421", desc: "This month" },
-    { label: "Conversion Rate", value: "8.4%", desc: "Inquiry to order" },
-  ];
+  const isFreshUser = user?.role === "both";
+  const performanceMetrics = isFreshUser
+    ? [
+        { label: "Response Rate", value: "0%", desc: "No inquiries yet" },
+        { label: "Seller Rating", value: "—", desc: "0 reviews" },
+        { label: "Profile Views", value: "0", desc: "This month" },
+        { label: "Conversion Rate", value: "0%", desc: "Inquiry to order" },
+      ]
+    : [
+        { label: "Response Rate", value: "98%", desc: storeSettings.responseSla },
+        { label: "Seller Rating", value: "4.9", desc: `Based on ${reviewsState.length} verified reviews` },
+        { label: "Profile Views", value: "3,421", desc: "This month" },
+        { label: "Conversion Rate", value: "8.4%", desc: "Inquiry to order" },
+      ];
 
   if (authLoading) {
     return (
@@ -232,7 +254,7 @@ function SupplierDashboardContent() {
     );
   }
 
-  if (!isAuthenticated || !user || (user.role !== "supplier" && user.role !== "admin")) {
+  if (!isAuthenticated || !user || (user.role !== "supplier" && user.role !== "both" && user.role !== "admin")) {
     return (
       <div className="max-w-md mx-auto my-16 bg-white rounded-2xl border border-border p-8 text-center shadow-sm space-y-4">
         <div className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mx-auto">
@@ -332,14 +354,25 @@ function SupplierDashboardContent() {
           <div className="bg-white rounded-2xl border border-border p-5">
             <h2 className="font-semibold text-foreground mb-4">Revenue Overview</h2>
             <RevenueChart
-              data={[
-                { month: "Jan", revenue: 12400, orders: 8 },
-                { month: "Feb", revenue: 18200, orders: 12 },
-                { month: "Mar", revenue: 15600, orders: 10 },
-                { month: "Apr", revenue: 22800, orders: 15 },
-                { month: "May", revenue: 28400, orders: 19 },
-                { month: "Jun", revenue: totalRevenue || 32100, orders: orders.length || 21 },
-              ]}
+              data={
+                isFreshUser
+                  ? [
+                      { month: "Jan", revenue: 0, orders: 0 },
+                      { month: "Feb", revenue: 0, orders: 0 },
+                      { month: "Mar", revenue: 0, orders: 0 },
+                      { month: "Apr", revenue: 0, orders: 0 },
+                      { month: "May", revenue: 0, orders: 0 },
+                      { month: "Jun", revenue: totalRevenue, orders: orders.length },
+                    ]
+                  : [
+                      { month: "Jan", revenue: 12400, orders: 8 },
+                      { month: "Feb", revenue: 18200, orders: 12 },
+                      { month: "Mar", revenue: 15600, orders: 10 },
+                      { month: "Apr", revenue: 22800, orders: 15 },
+                      { month: "May", revenue: 28400, orders: 19 },
+                      { month: "Jun", revenue: totalRevenue || 32100, orders: orders.length || 21 },
+                    ]
+              }
             />
           </div>
 

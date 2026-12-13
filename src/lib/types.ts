@@ -3,7 +3,7 @@
    ============================================ */
 
 // ---- User & Auth ----
-export type UserRole = "guest" | "buyer" | "supplier" | "premium_supplier" | "admin" | "moderator" | "support";
+export type UserRole = "guest" | "buyer" | "supplier" | "both" | "premium_supplier" | "admin" | "moderator" | "support";
 
 export interface User {
   id: string;

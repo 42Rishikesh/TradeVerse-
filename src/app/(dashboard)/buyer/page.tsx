@@ -108,12 +108,17 @@ function BuyerDashboardContent() {
 
   useEffect(() => {
     async function load() {
+      const isFreshUser = user?.role === "both";
+      if (isFreshUser) {
+        setOrders([]);
+        setRfqs([]);
+      }
       try {
         const [ordersRes, rfqsRes] = await Promise.all([
           fetch("/api/orders").then((r) => (r.ok ? r.json() : null)).catch(() => null),
           fetch("/api/rfqs?limit=10").then((r) => (r.ok ? r.json() : null)).catch(() => null),
         ]);
-        if (ordersRes?.orders?.length > 0) {
+        if (ordersRes && Array.isArray(ordersRes.orders)) {
           setOrders(
             ordersRes.orders.map((o: Record<string, string | number>) => ({
               id: String(o.id),
@@ -132,12 +137,13 @@ function BuyerDashboardContent() {
             }))
           );
         }
-        if (rfqsRes?.rfqs?.length > 0) {
-          setRfqs((prev) => {
-            const seen = new Set(prev.map((x) => x.title));
-            const mapped = rfqsRes.rfqs
-              .filter((r: Record<string, string>) => !seen.has(r.title))
-              .map((r: Record<string, string | number>) => ({
+        if (rfqsRes && Array.isArray(rfqsRes.rfqs)) {
+          const userRfqs = isFreshUser
+            ? rfqsRes.rfqs.filter((r: Record<string, string>) => (r.buyerId || r.buyer_id) === user?.id)
+            : rfqsRes.rfqs;
+          if (isFreshUser) {
+            setRfqs(
+              userRfqs.map((r: Record<string, string | number>) => ({
                 id: String(r.id),
                 title: String(r.title),
                 quantity: Number(r.quantity || 100),
@@ -147,17 +153,35 @@ function BuyerDashboardContent() {
                 quoteCount: Number(r.quoteCount || r.quote_count || 0),
                 status: (r.status as BuyerRfqRow["status"]) || "open",
                 deadline: String(r.deadline || "2026-06-30"),
-              }));
-            return [...mapped, ...prev];
-          });
+              }))
+            );
+          } else if (userRfqs.length > 0) {
+            setRfqs((prev) => {
+              const seen = new Set(prev.map((x) => x.title));
+              const mapped = userRfqs
+                .filter((r: Record<string, string>) => !seen.has(r.title))
+                .map((r: Record<string, string | number>) => ({
+                  id: String(r.id),
+                  title: String(r.title),
+                  quantity: Number(r.quantity || 100),
+                  quantityUnit: String(r.quantityUnit || r.quantity_unit || "pieces"),
+                  targetPrice: Number(r.targetPrice || r.target_price || 0),
+                  destination: String(r.destination || "Global"),
+                  quoteCount: Number(r.quoteCount || r.quote_count || 0),
+                  status: (r.status as BuyerRfqRow["status"]) || "open",
+                  deadline: String(r.deadline || "2026-06-30"),
+                }));
+              return [...mapped, ...prev];
+            });
+          }
         }
       } catch {
-        // fallback to defaults
+        // fallback cleanly
       }
       setLoading(false);
     }
     load();
-  }, []);
+  }, [user?.id, user?.role]);
 
   const totalSpend = orders.reduce((sum, o) => sum + o.totalAmount, 0);
   const setTab = (tabId: string) => {
@@ -250,7 +274,7 @@ function BuyerDashboardContent() {
     );
   }
 
-  if (!isAuthenticated || !user || (user.role !== "buyer" && user.role !== "admin")) {
+  if (!isAuthenticated || !user || (user.role !== "buyer" && user.role !== "both" && user.role !== "admin")) {
     return (
       <div className="max-w-md mx-auto my-16 bg-white rounded-2xl border border-border p-8 text-center shadow-sm space-y-4">
         <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto">

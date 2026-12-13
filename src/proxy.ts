@@ -8,8 +8,8 @@ const AUTH_ROUTES = ["/login", "/register", "/forgot-password"];
 
 // Role-based route access
 const ROLE_ROUTES: Record<string, string[]> = {
-  "/buyer": ["buyer", "admin"],
-  "/supplier": ["supplier", "admin"],
+  "/buyer": ["buyer", "both", "admin"],
+  "/supplier": ["supplier", "both", "admin"],
   "/admin": ["admin"],
 };
 

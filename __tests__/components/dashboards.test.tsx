@@ -111,4 +111,32 @@ describe("Admin, Buyer & Supplier Panels", () => {
     expect(screen.getByRole("button", { name: "Reviews" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Add Product/i })).toBeInTheDocument();
   });
+
+  it("allows dual-role user ('both') to access both Buyer and Supplier panels with zero starter activity", async () => {
+    useAuthStore.setState({
+      isAuthenticated: true,
+      token: "dual-token",
+      isLoading: false,
+      user: {
+        id: "dual-1",
+        email: "trade.member@tradeverse.in",
+        firstName: "Trade",
+        lastName: "Member",
+        role: "both",
+      },
+    });
+
+    const { unmount } = render(<BuyerDashboardPage />);
+    await waitFor(() => {
+      expect(screen.getByText("Buyer Dashboard")).toBeInTheDocument();
+    });
+    expect(screen.getAllByText("0").length).toBeGreaterThanOrEqual(3);
+    unmount();
+
+    render(<SupplierDashboardPage />);
+    await waitFor(() => {
+      expect(screen.getByText("Supplier / Seller Dashboard")).toBeInTheDocument();
+    });
+    expect(screen.getByText("$0")).toBeInTheDocument();
+  });
 });
