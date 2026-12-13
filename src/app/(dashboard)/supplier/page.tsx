@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 import {
   Package, Users, ShoppingCart, DollarSign, TrendingUp,
   MessageSquare, Star, Eye, Plus, Download,
-  X, Loader2, Check, AlertCircle, Send, CheckCircle2, Settings as SettingsIcon,
+  X, Loader2, Check, AlertCircle, Send, CheckCircle2, Settings as SettingsIcon, Lock,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/lib/store/auth-store";
@@ -65,7 +65,7 @@ function SupplierDashboardContent() {
   const router = useRouter();
   const activeTab = searchParams.get("tab") || "analytics";
 
-  const { user, isAuthenticated } = useAuthStore();
+  const { user, isAuthenticated, isLoading: authLoading } = useAuthStore();
   const [loading, setLoading] = useState(true);
   const [showAddProduct, setShowAddProduct] = useState(false);
 
@@ -223,6 +223,34 @@ function SupplierDashboardContent() {
     { label: "Profile Views", value: "3,421", desc: "This month" },
     { label: "Conversion Rate", value: "8.4%", desc: "Inquiry to order" },
   ];
+
+  if (authLoading) {
+    return (
+      <div className="flex items-center justify-center py-20">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated || !user || (user.role !== "supplier" && user.role !== "admin")) {
+    return (
+      <div className="max-w-md mx-auto my-16 bg-white rounded-2xl border border-border p-8 text-center shadow-sm space-y-4">
+        <div className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mx-auto">
+          <Lock className="h-6 w-6" />
+        </div>
+        <h1 className="text-xl font-bold text-foreground">Supplier Sign-In Required</h1>
+        <p className="text-sm text-muted-foreground">
+          Sign in with your Seller / Supplier credentials to manage product listings, buyer leads, and export orders.
+        </p>
+        <Link
+          href="/login"
+          className="inline-flex items-center justify-center px-6 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-semibold transition-colors"
+        >
+          Sign In to Supplier Panel
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

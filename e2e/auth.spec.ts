@@ -15,10 +15,14 @@ test.describe("Authentication Flow", () => {
   });
 
   test("login with valid credentials redirects to dashboard", async ({ page }) => {
+    const testEmail = process.env.SEED_BUYER_EMAIL;
+    const testPassword = process.env.SEED_BUYER_PASSWORD;
+    test.skip(!testEmail || !testPassword, "Requires SEED_BUYER_EMAIL and SEED_BUYER_PASSWORD env vars");
+
     await page.goto("/login");
 
-    await page.getByPlaceholder("you@company.com").fill("buyer@tradeverse.com");
-    await page.getByPlaceholder("••••••••").fill("buyer123");
+    await page.getByPlaceholder("you@company.com").fill(testEmail!);
+    await page.getByPlaceholder("••••••••").fill(testPassword!);
 
     await page.getByRole("button", { name: /Sign In/i }).click();
 

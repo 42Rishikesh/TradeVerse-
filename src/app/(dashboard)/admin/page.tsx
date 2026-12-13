@@ -11,6 +11,7 @@ import {
   AlertCircle, Lock,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAuthStore } from "@/lib/store/auth-store";
 import {
   MOCK_COMPANIES, MOCK_PRODUCTS, MOCK_RFQS, MOCK_ORDERS, MOCK_BLOGS,
 } from "@/lib/mock-data";
@@ -87,12 +88,11 @@ const FALLBACK_ANALYTICS: AdminAnalytics = {
 };
 
 const INITIAL_USERS: AdminUserRow[] = [
-  { id: "u1", firstName: "Wei", lastName: "Zhang", email: "supplier@tradeverse.com", role: "supplier", company: "Shenzhen TechPro Electronics Co.", status: "active" },
-  { id: "u2", firstName: "John", lastName: "Doe", email: "buyer@tradeverse.com", role: "buyer", company: "GlobalTech Corp", status: "active" },
-  { id: "u3", firstName: "Sarah", lastName: "Chen", email: "sarah@ecohome.com", role: "buyer", company: "EcoHome Solutions", status: "active" },
-  { id: "u4", firstName: "Rajesh", lastName: "Patel", email: "rajesh@textiles.in", role: "supplier", company: "Mumbai Global Textiles Ltd.", status: "active" },
-  { id: "u5", firstName: "Hans", lastName: "Mueller", email: "hans@maschinenbau.de", role: "supplier", company: "Deutsche Maschinenbau GmbH", status: "active" },
-  { id: "u6", firstName: "Admin", lastName: "User", email: "admin@tradeverse.com", role: "admin", company: "TradeVerse HQ", status: "active" },
+  { id: "u1", firstName: "Wei", lastName: "Zhang", email: "export@shenzhentechpro.com", role: "supplier", company: "Shenzhen TechPro Electronics Co.", status: "active" },
+  { id: "u2", firstName: "John", lastName: "Doe", email: "sourcing@globaltechcorp.com", role: "buyer", company: "GlobalTech Corp", status: "active" },
+  { id: "u3", firstName: "Sarah", lastName: "Chen", email: "procurement@ecohome.de", role: "buyer", company: "EcoHome Solutions", status: "active" },
+  { id: "u4", firstName: "Rajesh", lastName: "Patel", email: "exports@mumbaitextiles.in", role: "supplier", company: "Mumbai Global Textiles Ltd.", status: "active" },
+  { id: "u5", firstName: "Hans", lastName: "Mueller", email: "sales@deutschemaschinenbau.de", role: "supplier", company: "Deutsche Maschinenbau GmbH", status: "active" },
 ];
 
 const INITIAL_TICKETS: SupportTicket[] = [
@@ -142,6 +142,7 @@ function AdminDashboardContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const activeTab = searchParams.get("tab") || "dashboard";
+  const { user, isAuthenticated, isLoading: authLoading } = useAuthStore();
 
   const [loading, setLoading] = useState(true);
   const [liveMode, setLiveMode] = useState(false);
@@ -265,10 +266,32 @@ function AdminDashboardContent() {
     URL.revokeObjectURL(url);
   };
 
-  if (loading) {
+  if (loading || authLoading) {
     return (
       <div className="flex items-center justify-center py-20">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  const isAdminAuthorized = liveMode || (isAuthenticated && user?.role === "admin");
+
+  if (!isAdminAuthorized) {
+    return (
+      <div className="max-w-md mx-auto my-16 bg-white rounded-2xl border border-border p-8 text-center shadow-sm space-y-4">
+        <div className="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto">
+          <Lock className="h-6 w-6" />
+        </div>
+        <h1 className="text-xl font-bold text-foreground">Admin Sign-In Required</h1>
+        <p className="text-sm text-muted-foreground">
+          Please sign in with your Administrator credentials to access platform moderation, KYC approvals, and analytics.
+        </p>
+        <Link
+          href="/login"
+          className="inline-flex items-center justify-center px-6 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-semibold transition-colors"
+        >
+          Sign In to Admin Panel
+        </Link>
       </div>
     );
   }
@@ -299,24 +322,6 @@ function AdminDashboardContent() {
           </Link>
         </div>
       </div>
-
-      {/* Auth / Workspace Mode Notice */}
-      {!liveMode && (
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 text-xs md:text-sm text-amber-900">
-            <Lock className="h-4 w-4 text-amber-600 shrink-0" />
-            <span>
-              <strong>Admin Interactive Workspace Mode:</strong> Showing live catalog &amp; workspace controls. Sign in with an Admin account to persist changes to SQLite.
-            </span>
-          </div>
-          <Link
-            href="/login"
-            className="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-semibold transition-colors"
-          >
-            Admin Sign In
-          </Link>
-        </div>
-      )}
 
       {/* Horizontal Tab Pills */}
       <div className="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-2xl border border-border">

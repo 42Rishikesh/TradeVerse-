@@ -73,10 +73,10 @@ describe("LoginPage", () => {
   it("allows switching between Email and Mobile No. login inputs", () => {
     render(<LoginPage />);
     fireEvent.click(screen.getByRole("tab", { name: /Mobile No\./i }));
-    const mobileInput = screen.getByPlaceholderText("+91 90004 00701");
+    const mobileInput = screen.getByPlaceholderText("+91 98765 43210");
     expect(mobileInput).toBeInTheDocument();
-    fireEvent.change(mobileInput, { target: { value: "+91 90004 00701" } });
-    expect(mobileInput).toHaveValue("+91 90004 00701");
+    fireEvent.change(mobileInput, { target: { value: "+91 98765 43210" } });
+    expect(mobileInput).toHaveValue("+91 98765 43210");
 
     fireEvent.click(screen.getByRole("tab", { name: /^Email$/i }));
     expect(screen.getByPlaceholderText("you@company.com")).toBeInTheDocument();
@@ -108,8 +108,9 @@ describe("LoginPage", () => {
     expect(screen.getByRole("checkbox")).toBeInTheDocument();
   });
 
-  it("renders demo accounts hint", () => {
-    render(<LoginPage />);
-    expect(screen.getByText("Demo accounts:")).toBeInTheDocument();
+  it("does not expose default or demo credentials on login page", () => {
+    const { container } = render(<LoginPage />);
+    expect(screen.queryByText(/Demo accounts:/i)).not.toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/demo account/i);
   });
 });

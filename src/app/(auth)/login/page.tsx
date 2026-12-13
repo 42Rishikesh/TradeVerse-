@@ -201,7 +201,7 @@ export default function LoginPage() {
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+91 90004 00701"
+                  placeholder="+91 98765 43210"
                   required
                   className="w-full pl-10 pr-4 py-2.5 border border-border rounded-xl text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                 />
@@ -252,11 +252,6 @@ export default function LoginPage() {
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <><span>Sign In</span> <ArrowRight className="h-4 w-4" /></>}
           </button>
         </form>
-
-        {/* Demo accounts hint */}
-        <div className="mt-4 p-3 bg-blue-50 rounded-xl text-xs text-blue-700">
-          <strong>Demo accounts:</strong> admin@tradeverse.com / admin123 · buyer@tradeverse.com (or +91 90004 00701) / buyer123 · supplier@tradeverse.com / supplier123
-        </div>
 
         <p className="text-center text-sm text-muted-foreground mt-6">
           Don&apos;t have an account?{" "}

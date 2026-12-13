@@ -12,7 +12,7 @@ export async function GET() {
     }
 
     const user = db.select({
-      id: users.id, email: users.email, firstName: users.firstName,
+      id: users.id, email: users.email, phone: users.phone, firstName: users.firstName,
       lastName: users.lastName, role: users.role, company: users.company,
       country: users.country, avatar: users.avatar, createdAt: users.createdAt,
     }).from(users).where(eq(users.id, authUser.userId)).get();

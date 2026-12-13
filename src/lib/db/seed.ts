@@ -112,7 +112,22 @@ sqlite.exec(`
 console.log("✅ Tables created");
 
 // ---- Seed Users ----
-const hash = (pw: string) => hashSync(pw, 10);
+const hash = (pw: string) => hashSync(pw, 12);
+const randomSecret = () => `${crypto.randomUUID()}-${crypto.randomUUID()}`;
+
+const adminEmail = process.env.SEED_ADMIN_EMAIL;
+const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+const buyerEmail = process.env.SEED_BUYER_EMAIL;
+const buyerPassword = process.env.SEED_BUYER_PASSWORD;
+const buyerPhone = process.env.SEED_BUYER_PHONE || null;
+const supplierEmail = process.env.SEED_SUPPLIER_EMAIL;
+const supplierPassword = process.env.SEED_SUPPLIER_PASSWORD;
+
+if (!adminEmail || !adminPassword || !buyerEmail || !buyerPassword || !supplierEmail || !supplierPassword) {
+  throw new Error(
+    "Missing SEED_ADMIN_EMAIL/PASSWORD, SEED_BUYER_EMAIL/PASSWORD, or SEED_SUPPLIER_EMAIL/PASSWORD environment variables."
+  );
+}
 
 const adminId = uid();
 const buyer1Id = uid();
@@ -123,13 +138,13 @@ const sup3Id = uid();
 const sup4Id = uid();
 
 db.insert(schema.users).values([
-  { id: adminId, email: "admin@tradeverse.com", passwordHash: hash("admin123"), firstName: "Admin", lastName: "User", role: "admin", company: "TradeVerse", country: "US" },
-  { id: buyer1Id, email: "buyer@tradeverse.com", passwordHash: hash("buyer123"), firstName: "John", lastName: "Doe", role: "buyer", company: "GlobalTech Corp", country: "US" },
-  { id: buyer2Id, email: "sarah@ecohome.com", passwordHash: hash("buyer123"), firstName: "Sarah", lastName: "Chen", role: "buyer", company: "EcoHome Solutions", country: "DE" },
-  { id: sup1Id, email: "supplier@tradeverse.com", passwordHash: hash("supplier123"), firstName: "Wei", lastName: "Zhang", role: "supplier", company: "Shenzhen TechPro", country: "CN" },
-  { id: sup2Id, email: "rajesh@textiles.in", passwordHash: hash("supplier123"), firstName: "Rajesh", lastName: "Patel", role: "supplier", company: "Mumbai Global Textiles", country: "IN" },
-  { id: sup3Id, email: "hans@maschinenbau.de", passwordHash: hash("supplier123"), firstName: "Hans", lastName: "Mueller", role: "supplier", company: "Deutsche Maschinenbau", country: "DE" },
-  { id: sup4Id, email: "ahmed@dubaitrading.ae", passwordHash: hash("supplier123"), firstName: "Ahmed", lastName: "Al-Rashid", role: "supplier", company: "Dubai Trading Group", country: "AE" },
+  { id: adminId, email: adminEmail, passwordHash: hash(adminPassword), firstName: "Platform", lastName: "Admin", role: "admin", company: "TradeVerse", country: "IN" },
+  { id: buyer1Id, email: buyerEmail, phone: buyerPhone, passwordHash: hash(buyerPassword), firstName: "John", lastName: "Doe", role: "buyer", company: "GlobalTech Corp", country: "US" },
+  { id: buyer2Id, email: "sarah@ecohome.com", passwordHash: hash(randomSecret()), firstName: "Sarah", lastName: "Chen", role: "buyer", company: "EcoHome Solutions", country: "DE" },
+  { id: sup1Id, email: supplierEmail, passwordHash: hash(supplierPassword), firstName: "Wei", lastName: "Zhang", role: "supplier", company: "Shenzhen TechPro", country: "CN" },
+  { id: sup2Id, email: "rajesh@textiles.in", passwordHash: hash(randomSecret()), firstName: "Rajesh", lastName: "Patel", role: "supplier", company: "Mumbai Global Textiles", country: "IN" },
+  { id: sup3Id, email: "hans@maschinenbau.de", passwordHash: hash(randomSecret()), firstName: "Hans", lastName: "Mueller", role: "supplier", company: "Deutsche Maschinenbau", country: "DE" },
+  { id: sup4Id, email: "ahmed@dubaitrading.ae", passwordHash: hash(randomSecret()), firstName: "Ahmed", lastName: "Al-Rashid", role: "supplier", company: "Dubai Trading Group", country: "AE" },
 ]).run();
 console.log("✅ Users seeded (7)");
 
@@ -206,9 +221,6 @@ db.insert(schema.messages).values([
 ]).run();
 console.log("✅ Messages seeded (3)");
 
-console.log("\n🎉 Database seeded successfully!");
-console.log("   📧 Admin:    admin@tradeverse.com / admin123");
-console.log("   📧 Buyer:    buyer@tradeverse.com / buyer123");
-console.log("   📧 Supplier: supplier@tradeverse.com / supplier123");
+console.log("\n🎉 Database seeded successfully with environment-configured panel credentials.");
 
 sqlite.close();

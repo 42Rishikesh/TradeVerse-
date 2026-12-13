@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState, useEffect, Suspense } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
@@ -50,7 +50,13 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
-  const { user, isAuthenticated, logout } = useAuthStore();
+  const { user, isAuthenticated, logout, fetchUser } = useAuthStore();
+
+  useEffect(() => {
+    if (!isAuthenticated && !user) {
+      fetchUser();
+    }
+  }, [isAuthenticated, user, fetchUser]);
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
@@ -71,15 +77,14 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
   const displayName =
     isAuthenticated && user
       ? `${user.firstName} ${user.lastName}`.trim()
-      : `${roleLabel} Workspace`;
-  const displayEmail =
-    isAuthenticated && user
-      ? user.email
-      : isAdmin
-      ? "admin@tradeverse.com"
-      : isSupplier
-      ? "supplier@tradeverse.com"
-      : "buyer@tradeverse.com";
+      : "Guest Session";
+  const displayEmail = isAuthenticated && user ? user.email : "Sign in required";
+
+  const availablePanels = [
+    { label: "Buyer Panel", href: "/buyer", active: !isAdmin && !isSupplier && !isMessages, roles: ["buyer", "admin"] },
+    { label: "Supplier Panel", href: "/supplier", active: isSupplier, roles: ["supplier", "admin"] },
+    { label: "Admin Panel", href: "/admin", active: isAdmin, roles: ["admin"] },
+  ].filter((p) => (user ? p.roles.includes(user.role) : false));
 
   const handleLogout = async () => {
     try {
@@ -224,26 +229,31 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
           </button>
 
           {/* Panel Switcher */}
-          <div className="flex items-center gap-1.5 bg-muted/60 p-1 rounded-xl border border-border/60 overflow-x-auto">
-            {[
-              { label: "Buyer Panel", href: "/buyer", active: !isAdmin && !isSupplier && !isMessages },
-              { label: "Supplier Panel", href: "/supplier", active: isSupplier },
-              { label: "Admin Panel", href: "/admin", active: isAdmin },
-            ].map((panel) => (
-              <Link
-                key={panel.href}
-                href={panel.href}
-                className={cn(
-                  "px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors",
-                  panel.active
-                    ? "bg-white text-primary shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                {panel.label}
-              </Link>
-            ))}
-          </div>
+          {availablePanels.length > 0 ? (
+            <div className="flex items-center gap-1.5 bg-muted/60 p-1 rounded-xl border border-border/60 overflow-x-auto">
+              {availablePanels.map((panel) => (
+                <Link
+                  key={panel.href}
+                  href={panel.href}
+                  className={cn(
+                    "px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors",
+                    panel.active
+                      ? "bg-white text-primary shadow-sm"
+                      : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {panel.label}
+                </Link>
+              ))}
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              className="px-3.5 py-1.5 rounded-xl bg-primary text-white text-xs font-semibold hover:bg-primary/90 transition-colors"
+            >
+              Sign In
+            </Link>
+          )}
 
           <div className="flex-1" />
 

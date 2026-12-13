@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { jwtVerify } from "jose";
 
 // Routes that require authentication
 const PROTECTED_ROUTES = ["/buyer", "/supplier", "/admin"];
@@ -12,44 +13,59 @@ const ROLE_ROUTES: Record<string, string[]> = {
   "/admin": ["admin"],
 };
 
-export function proxy(request: NextRequest) {
+function getJwtSecret() {
+  return new TextEncoder().encode(
+    process.env.JWT_SECRET || "tradeverse-dev-secret-key-change-in-production"
+  );
+}
+
+async function verifyRequestToken(token: string) {
+  try {
+    const { payload } = await jwtVerify(token, getJwtSecret());
+    return payload as { userId?: string; email?: string; role?: string };
+  } catch {
+    return null;
+  }
+}
+
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get("token")?.value;
 
-  // Check if route needs auth
   const isProtected = PROTECTED_ROUTES.some((r) => pathname.startsWith(r));
   const isAuthRoute = AUTH_ROUTES.some((r) => pathname.startsWith(r));
 
-  if (isProtected && !token) {
-    // Not logged in → redirect to login with return URL
+  const verified = token ? await verifyRequestToken(token) : null;
+
+  if (isProtected && !verified) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("redirect", pathname);
-    return NextResponse.redirect(loginUrl);
+    const res = NextResponse.redirect(loginUrl);
+    if (token) res.cookies.delete("token");
+    return res;
   }
 
-  if (isAuthRoute && token) {
-    // Already logged in → redirect to home
-    return NextResponse.redirect(new URL("/", request.url));
-  }
-
-  // Role-based access: decode JWT payload (base64) to check role
-  if (isProtected && token) {
-    try {
-      const payload = JSON.parse(atob(token.split(".")[1]));
-      const userRole = payload.role;
-
-      for (const [route, allowedRoles] of Object.entries(ROLE_ROUTES)) {
-        if (pathname.startsWith(route) && !allowedRoles.includes(userRole)) {
-          // Wrong role → redirect to their dashboard
-          const dashPath = userRole === "admin" ? "/admin" : userRole === "supplier" ? "/supplier" : "/buyer";
-          return NextResponse.redirect(new URL(dashPath, request.url));
-        }
-      }
-    } catch {
-      // Invalid token → clear and redirect to login
-      const res = NextResponse.redirect(new URL("/login", request.url));
-      res.cookies.set("token", "", { maxAge: 0 });
+  if (isAuthRoute) {
+    if (verified) {
+      const role = verified.role;
+      const dashPath = role === "admin" ? "/admin" : role === "supplier" ? "/supplier" : "/buyer";
+      return NextResponse.redirect(new URL(dashPath, request.url));
+    }
+    if (token) {
+      // Clear stale/invalid JWT cookie so user can sign in cleanly
+      const res = NextResponse.next();
+      res.cookies.delete("token");
       return res;
+    }
+  }
+
+  if (isProtected && verified) {
+    const userRole = verified.role || "";
+    for (const [route, allowedRoles] of Object.entries(ROLE_ROUTES)) {
+      if (pathname.startsWith(route) && !allowedRoles.includes(userRole)) {
+        const dashPath = userRole === "admin" ? "/admin" : userRole === "supplier" ? "/supplier" : "/buyer";
+        return NextResponse.redirect(new URL(dashPath, request.url));
+      }
     }
   }
 

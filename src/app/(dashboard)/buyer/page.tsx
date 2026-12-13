@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 import {
   Heart, FileText, ShoppingCart, TrendingUp, Loader2, ArrowUpRight,
   Eye, Package, Search, Plus, Trash2, Download, Truck, CheckCircle2,
-  X, DollarSign, ShieldCheck, Settings as SettingsIcon,
+  X, DollarSign, ShieldCheck, Settings as SettingsIcon, Lock,
 } from "lucide-react";
 import { cn, formatConvertedPrice } from "@/lib/utils";
 import { useAuthStore } from "@/lib/store/auth-store";
@@ -56,7 +56,7 @@ function BuyerDashboardContent() {
   const router = useRouter();
   const activeTab = searchParams.get("tab") || "overview";
 
-  const { user, isAuthenticated } = useAuthStore();
+  const { user, isAuthenticated, isLoading: authLoading } = useAuthStore();
   const { items: wishlistItems, toggleItem, removeItem, clearWishlist } = useWishlistStore();
   const { currency, language, setCurrency, setLanguage } = usePreferencesStore();
 
@@ -241,6 +241,34 @@ function BuyerDashboardContent() {
       }
     });
   };
+
+  if (authLoading) {
+    return (
+      <div className="flex items-center justify-center py-20">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated || !user || (user.role !== "buyer" && user.role !== "admin")) {
+    return (
+      <div className="max-w-md mx-auto my-16 bg-white rounded-2xl border border-border p-8 text-center shadow-sm space-y-4">
+        <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto">
+          <Lock className="h-6 w-6" />
+        </div>
+        <h1 className="text-xl font-bold text-foreground">Buyer Sign-In Required</h1>
+        <p className="text-sm text-muted-foreground">
+          Sign in with your Buyer account to manage saved products, RFQs, orders, and shipments.
+        </p>
+        <Link
+          href="/login"
+          className="inline-flex items-center justify-center px-6 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-xl text-sm font-semibold transition-colors"
+        >
+          Sign In to Buyer Panel
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

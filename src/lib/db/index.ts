@@ -19,11 +19,6 @@ try {
   if (columns.length > 0 && !columns.some((col) => col.name === "phone")) {
     sqlite.exec("ALTER TABLE users ADD COLUMN phone TEXT");
   }
-  if (columns.length > 0) {
-    sqlite
-      .prepare("UPDATE users SET phone = ? WHERE email = ? AND (phone IS NULL OR phone = '')")
-      .run("+919000400701", "buyer@tradeverse.com");
-  }
 } catch {
   // Ignore when database tables have not been initialized yet
 }

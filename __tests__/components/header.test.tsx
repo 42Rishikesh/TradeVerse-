@@ -101,7 +101,7 @@ describe("Header", () => {
       token: "test-token",
       user: {
         id: "u1",
-        email: "buyer@tradeverse.com",
+        email: "test-buyer@example.com",
         firstName: "Alex",
         lastName: "Buyer",
         role: "buyer",
